@@ -1,0 +1,17 @@
+# PRE-LAUNCH ONLY. Delete these redirects at public launch, before the sondor.app/privacy forward is pointed at sondor.ai/privacy.
+#
+# Every marketing page goes to the beta site for now. /verify/<id> is deliberately absent:
+# it is served by the Pages Function in functions/verify/[id].js and must never redirect.
+# Both the clean and the .html form of each route are listed.
+/ https://beta.sondor.ai/ 302
+/index.html https://beta.sondor.ai/ 302
+/how-it-works https://beta.sondor.ai/ 302
+/how-it-works.html https://beta.sondor.ai/ 302
+/pricing https://beta.sondor.ai/ 302
+/pricing.html https://beta.sondor.ai/ 302
+/about https://beta.sondor.ai/ 302
+/about.html https://beta.sondor.ai/ 302
+/terms https://beta.sondor.ai/ 302
+/terms.html https://beta.sondor.ai/ 302
+/privacy https://beta.sondor.ai/privacy 302
+/privacy.html https://beta.sondor.ai/privacy 302

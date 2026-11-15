@@ -49,7 +49,7 @@ Every one is optional. Unset means the feature renders nothing or degrades on pu
 
 | Variable | Site | Effect when set | State |
 | --- | --- | --- | --- |
-| `PUBLIC_BETA_APPLY_ENDPOINT` | beta | The URL the application form POSTs to. While unset, submitting shows a "not open yet" message and sends nothing. | **unset**, endpoint not built yet |
+| `PUBLIC_BETA_APPLY_ENDPOINT` | beta | The URL the application form POSTs to. While unset, submitting shows a "not open yet" message and sends nothing. | **Set** in the sondor-beta Cloudflare Pages project's variables; the value is not stored in this repository |
 | `PUBLIC_CF_ANALYTICS_TOKEN` | both (one token per Pages project) | Renders the Cloudflare Web Analytics beacon. | **unset** |
 | `PUBLIC_NOINDEX` | both | `1` adds `<meta name="robots" content="noindex">` to every page. Set it on the sondor.ai Pages project until launch so the production pages.dev URL stays out of search. | unset |
 | `PUBLIC_SITE_URL` | both | Overrides the canonical origin used in `<link rel="canonical">`, Open Graph URLs and the sitemap. Defaults to `https://sondor.ai` / `https://beta.sondor.ai`. | unset, correct for production |

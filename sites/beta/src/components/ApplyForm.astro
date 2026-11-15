@@ -2,8 +2,9 @@
 /**
  * Closed beta application form. Native HTML, client-side validation, success and error states.
  *
- * POSTs JSON to PUBLIC_BETA_APPLY_ENDPOINT. That endpoint does not exist yet and the variable is
- * left unset; while unset, submitting shows a "not open yet" message instead of sending.
+ * POSTs JSON to PUBLIC_BETA_APPLY_ENDPOINT. The value is set in the sondor-beta Cloudflare Pages
+ * project's variables and is not stored in this repository; if it is ever unset, submitting shows
+ * a "not open yet" message instead of sending.
  *
  * PAYLOAD CONTRACT (the receiving endpoint is built against this, do not change casually):
  *   POST <PUBLIC_BETA_APPLY_ENDPOINT>
