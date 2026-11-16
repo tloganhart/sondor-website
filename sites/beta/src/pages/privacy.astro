@@ -11,10 +11,8 @@
  * the beta site to the main site anywhere. So the text lives twice, deliberately, and
  * the header above says which copy is the source.
  *
- * ONE LINE IS MISSING ON PURPOSE: the source ends with "See also the Terms of Service",
- * linking to /terms. The beta site has no terms page, and the only other place that
- * link could point is sondor.ai. A link that 404s in a privacy policy is worse than no
- * link, so it is dropped here rather than rewritten.
+ * The closing "See also the Terms of Service" line links to /terms, which is now this
+ * site's own terms page (sites/beta/src/pages/terms.astro).
  */
 import Layout from '../layouts/Layout.astro';
 import LegalBanner from '../components/LegalBanner.astro';
@@ -128,6 +126,8 @@ const description = 'What Sondor collects, what it does not, and where your cont
 
       <h2>Contact</h2>
       <p>Questions about privacy: <a href="mailto:hello@sondor.ai">hello@sondor.ai</a></p>
+
+      <p class="muted cross">See also the <a href="/terms">Terms of Service</a>.</p>
     </div>
   </section>
 </Layout>
@@ -136,4 +136,5 @@ const description = 'What Sondor collects, what it does not, and where your cont
   .page-head { padding-block: var(--s-20) var(--s-10); }
   .page-head h1 { margin-block-start: var(--s-3); }
   .legal { padding-block-end: var(--s-16); }
+  .cross { margin-block-start: var(--s-12); }
 </style>
