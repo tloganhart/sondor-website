@@ -39,7 +39,7 @@ Two Pages projects, both connected to this repo. Same build for each, different 
 | Node version | `NODE_VERSION=22` (environment variable) | same |
 | Custom domain | sondor.ai (bound; marketing pages redirect to beta until launch via `public/_redirects`, deleted at launch) | none until review is done |
 
-The `cd ../..` is needed because the workspace root holds the lockfile. Do not bind either custom domain from this repo; that is a dashboard step taken on purpose, later.
+The `cd ../..` is needed because the workspace root holds the lockfile. Binding a custom domain is a dashboard step, not a repo change.
 
 Pages looks for a `functions` directory beside the configured root directory, which is why the verification proxy lives at `sites/sondor-ai/functions/` and not at the workspace root. It needs no `wrangler.toml` and no compatibility flag: it uses only standard Web APIs.
 
