@@ -2,6 +2,7 @@
 #
 # Every marketing page goes to the beta site for now. /verify/<id> is deliberately absent:
 # it is served by the Pages Function in functions/verify/[id].js and must never redirect.
+# /download/windows is absent for the same reason: functions/download/windows.js answers it.
 # Both the clean and the .html form of each route are listed.
 / https://beta.sondor.ai/ 302
 /index.html https://beta.sondor.ai/ 302

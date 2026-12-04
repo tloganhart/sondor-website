@@ -12,6 +12,8 @@ Static output only. No SSR, no adapter, no React. The main site ships zero JavaS
 
 One exception, server side and invisible to every page: `sites/sondor-ai/functions/verify/[id].js` is a Cloudflare Pages Function on the Workers runtime that passes `/verify/<id>` through to the sondor-app backend, which renders provenance verification pages live. It adds nothing to any page's payload and the pages themselves stay static.
 
+A second function, `sites/sondor-ai/functions/download/windows.js`, answers `https://sondor.ai/download/windows` with a 302 to the `.exe` on the latest release of the public `tloganhart/sondor-releases` repository (the lookup is cached for 10 minutes; if it fails, the redirect goes to that repository's latest release page). The address is not redirected to beta either. It needs no environment variable.
+
 ## Run it
 
 ```
