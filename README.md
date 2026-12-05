@@ -21,7 +21,8 @@ npm install
 npm run dev:main      # sondor.ai on http://localhost:4321
 npm run dev:beta      # beta.sondor.ai on http://localhost:4321
 npm run build         # builds both into sites/*/dist
-npm run check         # Humanizer copy lint + SEO length lint against the built HTML
+npm run check         # https link check, then Humanizer copy lint + SEO length lint against the built HTML
+npm run lint:https    # fails on any plain-http link to a Sondor address in a tracked file (no build needed)
 node scripts/lighthouse.mjs   # Lighthouse (PageSpeed engine) on the built output
 node scripts/test-form.mjs    # exercises the beta form end to end against a mock endpoint
 ```

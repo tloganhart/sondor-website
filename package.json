@@ -13,9 +13,10 @@
     "build": "npm run build -w sites/sondor-ai && npm run build -w sites/beta",
     "build:main": "npm run build -w sites/sondor-ai",
     "build:beta": "npm run build -w sites/beta",
-    "check": "node scripts/check-copy.mjs && node scripts/check-seo.mjs",
+    "check": "node scripts/check-https.mjs && node scripts/check-copy.mjs && node scripts/check-seo.mjs",
     "lint:copy": "node scripts/check-copy.mjs",
-    "lint:seo": "node scripts/check-seo.mjs"
+    "lint:seo": "node scripts/check-seo.mjs",
+    "lint:https": "node scripts/check-https.mjs"
   },
   "engines": {
     "node": ">=20"
