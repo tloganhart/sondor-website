@@ -1,8 +1,9 @@
 ---
 import Head from '@sondor/design/components/Head.astro';
 import Header from '@sondor/design/components/Header.astro';
-import Footer from '@sondor/design/components/Footer.astro';
-import { trial, contact, urls } from '@sondor/design/config';
+import SiteFooter from '../components/SiteFooter.astro';
+import PhonePanel from '../components/PhonePanel.astro';
+import { trial, trialHref, urls } from '@sondor/design/config';
 
 interface Props {
   title: string;
@@ -10,15 +11,16 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, noindex } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const current = Astro.url.pathname;
+// The address without ".html" (prompt 217): /pricing, never /pricing.html, and / for the home page.
+const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+const canonical = new URL(cleanPath, Astro.site).href;
+const current = cleanPath;
 
 const nav = [
-  { href: '/how-it-works', label: 'How it works' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/about', label: 'About' },
 ];
-const cta = { href: trial.url, label: trial.ctaLabel };
+const cta = { href: trialHref('site-header'), label: trial.ctaLabel, trial: 'site-header' };
 // sondor.ai has no login system of its own. Someone who already has an account, and
 // has forgotten the app's address, needs a way back to it (Project Queue, decided Oct 4, 2026).
 const login = { href: urls.app, label: 'Log in' };
@@ -27,31 +29,30 @@ const login = { href: urls.app, label: 'Log in' };
 <html lang="en">
   <head>
     <Head {title} {description} {canonical} {noindex} analyticsToken={import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN} />
+    <!-- Phone or computer, by the app's own rule (sondor-app expo-app/lib/phoneBrowser.ts,
+         isPhoneBrowserFor): an iPhone, or Android with "Mobile", by user agent (Facebook's
+         in-app browser included), or a touch-primary device whose shorter screen side is
+         under 600 CSS pixels. Run before the page draws, so phone-only parts never flash. -->
+    <script is:inline>
+      (function () {
+        var ua = navigator.userAgent || '';
+        var phone = /iPhone/.test(ua) || (/Android/.test(ua) && /Mobile/.test(ua));
+        if (!phone) {
+          var coarse = false;
+          try { coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) { coarse = false; }
+          var sides = [screen.width, screen.height].filter(function (n) { return typeof n === 'number' && n > 0; });
+          phone = coarse && sides.length > 0 && Math.min.apply(null, sides) < 600;
+        }
+        if (phone) document.documentElement.classList.add('is-phone');
+      })();
+    </script>
   </head>
   <body>
-    <Header links={nav} {cta} {login} {current} />
+    <Header links={nav} {cta} ctaPrimary {login} {current} />
     <main id="main">
       <slot />
     </main>
-    <Footer
-      note="A writing tool that refuses to write for you. It interviews you, then builds from your own words."
-      columns={[
-        { heading: 'Product', links: [
-          { href: '/how-it-works', label: 'How it works' },
-          { href: '/pricing', label: 'Pricing' },
-          { href: '/pricing#trial', label: 'Trial terms' },
-          { href: trial.url, label: trial.ctaLabel },
-          { href: urls.app, label: 'Open app' },
-        ]},
-        { heading: 'Company', links: [
-          { href: '/about', label: 'About' },
-          { href: `mailto:${contact.email}`, label: 'Contact' },
-        ]},
-      ]}
-      legal={[
-        { href: '/privacy', label: 'Privacy policy' },
-        { href: '/terms', label: 'Terms of service' },
-      ]}
-    />
+    <SiteFooter />
+    <PhonePanel />
   </body>
 </html>

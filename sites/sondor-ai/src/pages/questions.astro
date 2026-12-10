@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+
+const title = 'Questions about Sondor, in plain English';
+const description = 'Straight answers about Sondor: whether it sounds like you, what the mark proves, why it needs Notion, who sees your writing, and using it on a phone.';
+---
+<Layout {title} {description}>
+
+  <section class="section page-head hero-field">
+    <div class="container narrow">
+      <h1>Questions</h1>
+      <p class="lede">What people ask before they start a free trial. Plans, Depth and the trial are covered on <a class="link" href="/pricing">Pricing</a>.</p>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container narrow prose questions">
+
+      <h2 id="q1">Can't I just use regular AI? What's the difference?</h2>
+      <p>You can, and plenty of good writers do. Ask it for a post and it writes the post. Prompt it to interview you first and a good prompt will ask decent questions. When it turns your answers into a post, though, the AI still does the writing, and nothing shows which words were yours.</p>
+      <p>Sondor builds every piece only from what you said or typed. Each passage is checked against your answers before it reaches the draft. If something's missing, Sondor names the gap and you fill it in your own words. The finished piece carries a mark anyone can verify on a public page.</p>
+      <p>Sondor's interview runs on an extensive methodology drawn from four disciplines, with questions tailored to you in real time. More on that under The method.</p>
+      <p>Around each interview sits the rest of the system. One session yields and saves new ideas in your own words, ready to become future pieces. Sondor learns how you think and write across eleven layers, so each session builds on the last, and the stories you've told come back when a new piece could use them. A digest shows what Sondor has learned along the way. That's the flywheel effect.</p>
+      <p>All of it is stored in your own Notion workspace, from your pieces and transcripts to your voice model, so it stays yours.</p>
+      <h3>The method</h3>
+      <p>Every part of this is purpose-built and methodical, designed for one job: drawing out your best thinking and writing.</p>
+      <ul>
+        <li>The Socratic Excavation Method, an extensive interviewing methodology drawn from investigative journalism, motivational interviewing, oral history and ethnographic research</li>
+        <li>Built-in consistency checks that catch contradictions with what you've said before and the principles you hold, raised for you to resolve</li>
+        <li>An interview that adapts to how you think, so it fits your pace and style</li>
+        <li>Questions tailored to you in real time, never pulled from a generic list, so no two sessions run the same</li>
+        <li>Targeted follow-ups that turn general answers into the specific moments readers remember</li>
+        <li>Specific questions to ensure borrowed opinions surface and your own reasoning comes out</li>
+        <li>Multiple interview types, each built for its own job, from everyday pieces to your stories and core beliefs, plus a rapid-fire mode drawing on over 30 question forms</li>
+        <li>A dedicated craft rulebook behind every review</li>
+      </ul>
+      <p>That's the difference: an extensive interview methodology, a complete writing system around it, and a marked piece that's yours down to the last word.</p>
+
+      <h2 id="q2">Will it sound like me?</h2>
+      <p>Yes, because it <em>is</em> you. Every word in the piece is one you said or typed, so the phrasing, the examples and the opinions are all yours. No AI-written sentence slips in and smooths it into something that sounds like everyone else.</p>
+      <p>Sondor also learns how you think and write across eleven layers, so each session's questions draw out more of what makes you sound like you. And if an answer contradicts something you've said before, Sondor raises it for you to resolve, so the piece stays true to what you actually believe.</p>
+
+      <h2 id="q3">If every word is mine, won't it read like a transcript?</h2>
+      <p>No. Sondor works through your answers the way an editor would: it picks the strongest passages, puts them in order and leaves the rest in the transcript, where you can see all of it and pull anything back in. And you can still edit the final piece.</p>
+      <p>Where two passages need a join, Sondor marks the spot and you write it, with directions if you want them. Then the review flags weak spots and anything that wanders, and a proofread fixes spelling, punctuation and grammar without adding a word.</p>
+      <p>The result reads like something you wrote, because you did.</p>
+
+      <h2 id="q4">What does the mark actually prove?</h2>
+      <p>That Sondor wrote none of the prose. Any finished piece you sign for can carry a mark that links to a public page anyone can open. The page shows what help Sondor gave, such as proofreading, how the words got there, whether captured in a session, typed in the editor or transcribed from a recording, and your signed promise that the ideas and prose are yours.</p>
+      <p>We're upfront about the limit. Sondor vouches for its own part, but it can't see where your words came from before you said or typed them. That part rests on your promise, and the page says so plainly.</p>
+      <p>Every fact Sondor states on that page is one it knows for certain, and you sign for the rest.</p>
+
+      <h2 id="q5">What if I don't know what to write about?</h2>
+      <p>Then start there. Your Topical Map lays out the subjects you write about. Sondor can suggest one with a reason, like ideas set aside in past sessions or a subject you haven't touched in a while, or pick one at random.</p>
+      <p>If you have a subject but no take yet, Sondor asks questions until one surfaces. If you'd rather react to ideas than start from scratch, Sondor puts some in front of you, and your reactions show you what you want to say.</p>
+      <p>Every session also saves new ideas in your own words, so the next one already has somewhere to start.</p>
+
+      <h2 id="q6">Other tools interview me too. What's different?</h2>
+      <p>Plenty do, and some ask good questions. But even apps that promise your own voice end up writing the post for you. Sondor builds every piece only from what you said or typed, gives it a mark anyone can verify, and stores all of it in your own Notion workspace. <a href="#q1">The rest is under "Can't I just use regular AI?"</a></p>
+
+      <h2 id="q7">I write better than I talk. Does that matter?</h2>
+      <p>Not at all. Typed answers count exactly like spoken ones, since every word in the piece is one you said or typed. You can also mix the two, talking when it's easier and typing when it isn't.</p>
+      <p>Already have writing of your own? You can build new pieces from it, or write a piece straight in the editor, and either one can carry the mark.</p>
+
+      <h2 id="q8">What can I make with it?</h2>
+      <p>Posts, threads, carousels, captions, blog posts, newsletters, emails, lists, and scripts for short or long videos. If your format isn't there, you can add your own.</p>
+      <p>You can pick a format before you start or leave it until the end, and later reshape a finished piece into another one. Whatever the format, every word is one you said or typed.</p>
+      <p>Sondor works in words, so a carousel comes out as text for each slide, and the images are up to you.</p>
+
+      <h2 id="q9">Do I need Notion?</h2>
+      <p>Yes, and a free Notion account works. Sondor stores your pieces, transcripts and voice model in your own Notion workspace, so your work is yours and you can open it in Notion anytime, even if you stop using Sondor.</p>
+      <p>You don't need to know Notion. Sondor sets up everything it needs in your workspace when you connect, and you do your work in the app.</p>
+
+      <h2 id="q10">Who sees my writing, and is it used to train AI?</h2>
+      <p>Your writing is stored in your own Notion workspace, under your own Notion account, so who sees it there is up to you, and Sondor reaches only what you share with it. Sondor's servers also keep some of your words where a feature needs them, like a copy of a session in progress so you can pick it up on another device. The <a href="/privacy">Privacy Policy</a> lists exactly what, and for how long.</p>
+      <p>To run your sessions, your words pass through the services Sondor relies on, such as Anthropic, whose AI runs the interview, and AssemblyAI, which turns your voice into text. The <a href="/privacy">Privacy Policy</a> names each one.</p>
+      <p>Sondor doesn't use your writing to train AI, and under Anthropic's terms, what Sondor sends it isn't used to train its models either. A verification page goes public only if you choose to publish one.</p>
+
+      <h2 id="q11">Can I use Sondor on my phone?</h2>
+      <p>Not yet. Sondor runs on a computer, in a browser on any computer, Windows or Mac, or in the <a class="phone-hide" href="/download">Sondor desktop app</a><span class="phone-only">Sondor desktop app</span>. Phone apps are on the way.</p>
+      <p>Everything you make is stored in your own Notion workspace, so you can read your pieces in the Notion app on your phone anytime.</p>
+      <p>If you're on your phone now, tap "Start your free trial" to send the link to your computer.</p>
+
+    </div>
+  </section>
+
+  <ClosingBand tag="site-questions-band" />
+
+</Layout>
+
+<style>
+  .page-head { padding-block: var(--s-20) var(--s-12); }
+  .page-head .lede { margin-block-start: var(--s-6); }
+  .questions { padding-block-start: var(--s-4); }
+  .questions h2 { font-size: var(--text-h3); }
+  .questions h2:first-child { margin-block-start: 0; }
+  .questions h2 { scroll-margin-top: 5rem; }
+  /* Q11: the desktop app link on a computer, the same words as plain text on a phone. */
+  .phone-only { display: none; }
+  :global(html.is-phone) .questions .phone-hide { display: none; }
+  :global(html.is-phone) .questions .phone-only { display: inline; }
+</style>

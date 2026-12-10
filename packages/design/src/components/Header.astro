@@ -8,7 +8,14 @@ import Logo from './Logo.astro';
 interface NavLink { href: string; label: string }
 interface Props {
   links: NavLink[];
-  cta?: { href: string; label: string };
+  /**
+   * The header button. `trial` is its ?from= tag on sondor.ai, written to
+   * data-trial so a phone opens the handoff panel instead (prompt 217). Beta
+   * passes no tag and gets no attribute.
+   */
+  cta?: { href: string; label: string; trial?: string };
+  /** The amber primary look on the computer-width header button (sondor.ai). Beta keeps the secondary look. */
+  ctaPrimary?: boolean;
   /**
    * A plain text link for people who already have an account, never a button: the
    * site keeps exactly one amber button per viewport. Optional so a site that has
@@ -18,7 +25,7 @@ interface Props {
   current?: string;
   homeHref?: string;
 }
-const { links, cta, login, current, homeHref = '/' } = Astro.props;
+const { links, cta, ctaPrimary = false, login, current, homeHref = '/' } = Astro.props;
 ---
 <header class="site-header">
   <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +46,7 @@ const { links, cta, login, current, homeHref = '/' } = Astro.props;
 
     <div class="actions">
       {login && <a class="login" href={login.href}>{login.label}</a>}
-      {cta && <a class="btn btn-secondary cta-btn" href={cta.href}>{cta.label}</a>}
+      {cta && <a class={`btn ${ctaPrimary ? 'btn-primary' : 'btn-secondary'} cta-btn`} href={cta.href} data-trial={cta.trial}>{cta.label}</a>}
       {links.length > 0 && (
         <details class="menu">
           <summary aria-label="Menu"><span class="bars" aria-hidden="true"><i></i><i></i></span></summary>
@@ -49,7 +56,7 @@ const { links, cta, login, current, homeHref = '/' } = Astro.props;
                 <li><a href={l.href} aria-current={current === l.href ? 'page' : undefined}>{l.label}</a></li>
               ))}
               {login && <li><a href={login.href}>{login.label}</a></li>}
-              {cta && <li class="menu-cta"><a class="btn btn-primary" href={cta.href}>{cta.label}</a></li>}
+              {cta && <li class="menu-cta"><a class="btn btn-primary" href={cta.href} data-trial={cta.trial}>{cta.label}</a></li>}
             </ul>
           </nav>
         </details>

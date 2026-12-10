@@ -1,81 +1,108 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Cta from '../components/Cta.astro';
+import ClosingBand from '../components/ClosingBand.astro';
 import SectionHead from '../components/SectionHead.astro';
-import { tiers, trial, annual, annualPrice, depth } from '@sondor/design/config';
+import { tiers, trial, annualPrice, depth, contact } from '@sondor/design/config';
 
 // Depth packages, rendered from config as "500, 1,000 or 2,000" and "$15, $25 or $45"
-// so the FAQ never carries a second typed copy of the amounts or prices.
+// so the page never carries a second typed copy of the amounts or prices.
 const orList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} or ${xs[xs.length - 1]}`);
 const packageAmounts = orList(depth.packages.map((p) => p.amount.toLocaleString('en-US')));
 const packagePrices = orList(depth.packages.map((p) => `$${p.price}`));
-// "75% more than Basic", derived from the two weekly allowances so the claim
-// moves with them instead of being a second typed copy that could go stale.
-const premiumOverBasicPercent = Math.round((depth.weeklyPremium / depth.weeklyBasic - 1) * 100);
 
-const title = 'Sondor pricing, two plans and a 14-day trial with no card';
-const description = 'Two plans, $39 and $59 a month, or $390 and $590 a year for 2 months free. No free tier. A 14-day trial of the Premium tools, no card. Trial terms, plain.';
+const basicYear = annualPrice(tiers.basic.price);
+const premiumYear = annualPrice(tiers.premium.price);
+
+const title = 'Sondor pricing: two plans and a 14-day free trial, no card';
+const description = 'Basic is $39 a month and Premium $59, or pay yearly for two months free. Every account starts with a 14-day free trial, no card needed.';
 ---
 <Layout {title} {description}>
 
   <section class="section page-head hero-field">
     <div class="container">
       <h1>Pricing</h1>
-      <p class="lede">Two plans, billed monthly or yearly, cancel whenever you like. Every account starts with a {trial.days}-day free trial of the {tiers.premium.name} tools and no card on file.</p>
+      <p class="lede">Every new account starts with a {trial.days}-day free trial. After that, choose {tiers.basic.name} or {tiers.premium.name}, pay monthly or yearly, and cancel anytime.</p>
     </div>
   </section>
 
-  <section class="section--tight plans-wrap">
+  <!-- Plan cards. The switch changes only the two price lines. Without JavaScript the
+       :has() rule below does the same; the script mirrors it for older browsers. -->
+  <section class="section--tight plans-wrap" id="plans" data-billing="monthly">
     <div class="container">
-      <div class="grid grid-2 plans">
+      <div class="billing" role="radiogroup">
+        <label class="billing-opt"><input class="visually-hidden" type="radio" name="billing" value="monthly" checked /><span>Monthly</span></label>
+        <label class="billing-opt"><input class="visually-hidden" type="radio" name="billing" value="yearly" /><span>Yearly, two months free</span></label>
+      </div>
 
+      <div class="grid grid-2 plans">
         <article class="plan raised raised--lift" aria-labelledby="plan-basic">
           <h2 id="plan-basic">{tiers.basic.name}</h2>
-          <p class="price"><span class="amount">${tiers.basic.price}</span><span class="per">per month</span></p>
-          <p class="price-annual">or ${annualPrice(tiers.basic.price)} a year, {annual.label}</p>
-          <p class="plan-summary">The full interview and assembly method, for one writer publishing as one voice.</p>
+          <p class="price pm">${tiers.basic.price} a month (${basicYear} a year)</p>
+          <p class="price py">${basicYear} a year, two months free</p>
+          <p class="plan-summary">Everything you need to write as one brand.</p>
           <ul class="includes">
             <li>Interview sessions, spoken or typed, as many as you want</li>
-            <li>Your voice profile, built from your sessions and refined over time</li>
-            <li>Your topical map</li>
-            <li>Assembly of finished pieces from your own transcript</li>
-            <li>Repurposing the same words into other formats</li>
-            <li>{depth.weeklyBasic} Depth a week for deeper interview turns and narration</li>
-            <li>Provenance mark on finished pieces, checkable by anyone</li>
+            <li>Every piece built only from your words, with a mark anyone can verify</li>
+            <li>A voice profile that learns how you think and write across eleven layers</li>
+            <li>Your Topical Map</li>
+            <li>Reshape finished pieces into other formats</li>
+            <li>{depth.weeklyBasic} Depth a week</li>
             <li>Everything stored in your own Notion workspace</li>
-            <li>One brand or voice</li>
+            <li>One brand</li>
           </ul>
+          <Cta tag="site-pricing-basic" lines={false} />
         </article>
 
         <article class="plan raised raised--lift plan--premium" aria-labelledby="plan-premium">
           <h2 id="plan-premium">{tiers.premium.name}</h2>
-          <p class="price"><span class="amount">${tiers.premium.price}</span><span class="per">per month</span></p>
-          <p class="price-annual">or ${annualPrice(tiers.premium.price)} a year, {annual.label}</p>
-          <p class="plan-summary">{tiers.premium.summary} For people who run more than one brand or who bring old audio and video into the work.</p>
+          <p class="price pm">${tiers.premium.price} a month (${premiumYear} a year)</p>
+          <p class="price py">${premiumYear} a year, two months free</p>
+          <p class="plan-summary">For recordings you already have, or more than one brand.</p>
+          <p>Everything in {tiers.basic.name}, plus:</p>
           <ul class="includes">
-            <li>Everything in {tiers.basic.name}</li>
-            <li>Unlimited brands, each with its own profile and map</li>
-            <li>Transcription of audio and video you already have, at {depth.perMinuteTranscription} Depth per minute, so old recordings become raw material</li>
-            <li>{depth.weeklyPremium} Depth a week, {premiumOverBasicPercent}% more than {tiers.basic.name}, and Depth packages if you run out</li>
+            <li>Transcription of your existing audio, video and YouTube videos, built straight into new pieces and saved ideas from your words alone</li>
+            <li>Unlimited brands, each with its own Topical Map</li>
+            <li>{depth.weeklyPremium} <a class="link" href="#depth">Depth</a> a week, and Depth packages if you run out</li>
           </ul>
+          <Cta tag="site-pricing-premium" lines={false} />
         </article>
-
       </div>
-      <p class="muted plan-foot">Prices in US dollars. Tax may apply depending on where you live. You subscribe inside the app, on desktop or web, once the trial has shown you whether it fits.</p>
-      <div class="plans-cta"><Cta large /></div>
+
+      <div class="plan-foot muted">
+        {trial.ctaLines.map((line) => <p>{line}</p>)}
+        <p>Prices in US dollars. Tax may apply where you live.</p>
+      </div>
     </div>
   </section>
 
-  <!-- Trial terms. Required to exist and to be findable: linked from every CTA note, the footer, and the FAQ. -->
+  <!-- Trial terms. Linked from the footer and elsewhere as /pricing#trial. -->
   <section class="section section--rule band" id="trial">
     <div class="container grid grid-split">
       <SectionHead eyebrow="Trial terms" title="What the free trial is, exactly" />
       <div class="rows raised raised--tight">
         <div class="row"><p class="row-label">Length</p><p>{trial.days} days from the day you create your account.</p></div>
-        <div class="row"><p class="row-label">What's included</p><p>The {tiers.premium.name} tools, on a limited budget. You get a handful of uses of each {tiers.premium.name} feature, enough to find out what they do for you, and the full {tiers.basic.name} method throughout.</p></div>
-        <div class="row"><p class="row-label">Card</p><p>None. You do not enter payment details to start, so nothing is charged when the trial ends.</p></div>
-        <div class="row"><p class="row-label">At the end</p><p>The app locks to an upgrade screen until you choose a plan. That is all that happens. Every transcript, profile, map and piece from the trial is in your own Notion workspace and stays there whether you subscribe or not. Nothing is deleted and nothing is held back from you.</p></div>
+        <div class="row"><p class="row-label">What's included</p><p>Every {tiers.premium.name} feature, on 200 <a class="link" href="#depth">Depth</a> a week. If the week's Depth runs out, you keep writing and only the Depth features pause until the refill, or until you choose a plan.</p></div>
+        <div class="row"><p class="row-label">What you need</p><p>A Notion account, and a free one works. If you don't have one yet, you can create one as you start your trial. Sondor then sets up everything it needs in your workspace.</p></div>
+        <div class="row"><p class="row-label">Card</p><p>None. You don't enter payment details to start, so nothing is charged when the trial ends.</p></div>
+        <div class="row"><p class="row-label">One per workspace</p><p>One free trial per Notion workspace. A new account on a workspace that has already had a trial goes straight to choosing a plan.</p></div>
+        <div class="row"><p class="row-label">At the end</p><p>The app locks to an upgrade screen until you choose a plan. Your pieces, transcripts, saved ideas and voice model stay in your own Notion workspace whether you subscribe or not, and you can open them in Notion anytime.</p></div>
         <div class="row"><p class="row-label">If you subscribe</p><p>You pick {tiers.basic.name} or {tiers.premium.name} inside the app and carry on where you left off. Billing starts the day you subscribe.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How Depth works. -->
+  <section class="section section--rule" id="depth">
+    <div class="container grid grid-split">
+      <SectionHead title="How Depth works" lede="Depth is the one unit Sondor uses for AI work beyond an ordinary session." />
+      <div class="rows raised raised--tight">
+        <div class="row"><p class="row-label">Each week</p><p>{tiers.basic.name} includes {depth.weeklyBasic} Depth a week and {tiers.premium.name} {depth.weeklyPremium}. It refreshes every week and doesn't roll over.</p></div>
+        <div class="row"><p class="row-label">The Assistant</p><p>Sondor's built-in helper gives its fullest replies on Depth.</p></div>
+        <div class="row"><p class="row-label">Narration</p><p>About 150 Depth an hour in Sondor's Narrator voices. Replays and your device's own voice are free.</p></div>
+        <div class="row"><p class="row-label">Transcription, on {tiers.premium.name}</p><p>{depth.perMinuteTranscription} Depth per minute of audio. A YouTube video with captions uses none, unless you turn on Multiple speakers. The app shows the cost before any transcription that uses Depth.</p></div>
+        <div class="row"><p class="row-label">If you run out</p><p>Your sessions never stop. They carry on at the standard level, the Assistant switches to a lighter mode, narration switches to your device's own voice, and transcription waits for the refresh or a Depth package.</p></div>
+        <div class="row"><p class="row-label">More Depth, on {tiers.premium.name}</p><p>Buy {packageAmounts} Depth for {packagePrices}. Each package lasts {depth.packageDays} days from purchase and is used only after the week's allowance runs out.</p></div>
       </div>
     </div>
   </section>
@@ -86,62 +113,77 @@ const description = 'Two plans, $39 and $59 a month, or $390 and $590 a year for
       <div class="faq raised raised--tight">
         <details>
           <summary>Is there a free plan?</summary>
-          <div><p>No. There is a {trial.days}-day trial with no card, which is meant to answer the same question a free plan would. Each session uses real AI processing that costs money to run, and a permanent free tier would mean building around people who never pay rather than the people who do.</p></div>
+          <div><p>No. The {trial.days}-day free trial, with no card, is how you find out whether Sondor works for you. Every session runs on AI that costs real money, so a free plan would not be a sustainable model for Sondor. The trial gives you every {tiers.premium.name} feature instead.</p></div>
         </details>
         <details>
-          <summary>Do you offer refunds or a money-back guarantee?</summary>
-          <div><p>No prorated refunds for partial months, and no separate guarantee. The trial exists so you can decide before you pay anything. If something has gone wrong with your billing, email <a href="mailto:hello@sondor.ai">hello@sondor.ai</a> and it will be sorted out. The full position is in the <a href="/terms">terms of service</a>.</p></div>
+          <summary>What happens if I cancel?</summary>
+          <div><p>Cancel anytime, in the app. You keep access through the end of the period you've paid for. Your pieces, transcripts, saved ideas and voice model stay in your own Notion workspace, and you can open them in Notion anytime. Deleting your account is different: it ends your plan right away, and the rest of the period isn't refunded.</p></div>
         </details>
         <details>
-          <summary>What is Depth?</summary>
-          <div><p>Depth is the one unit Sondor uses for AI work beyond an ordinary session: deeper interview turns, transcription and narration. {tiers.basic.name} includes {depth.weeklyBasic} Depth a week and {tiers.premium.name} includes {depth.weeklyPremium}. It refreshes every week and does not roll over. Transcription uses {depth.perMinuteTranscription} Depth per minute of audio, and a YouTube video with captions uses none. Narration in Sondor's Narrator voices spends about 150 Depth an hour. Replays and the device voice are free. Before a transcription starts, the app shows what it will cost. Ordinary sessions never stop: if the week's Depth runs out, sessions carry on at the standard level and the Depth features wait for the refresh. On {tiers.premium.name} you can also buy more: {packageAmounts} Depth for {packagePrices}, each lasting {depth.packageDays} days from purchase.</p></div>
+          <summary>Do you offer refunds?</summary>
+          <div><p>We don't offer prorated refunds for partial months or a money-back guarantee, since the {trial.days}-day free trial lets you decide before you pay anything. If something is genuinely wrong, email <a class="link" href={`mailto:${contact.email}`}>{contact.email}</a> and we'll sort it out. The full terms are in the <a class="link" href="/terms">Terms of Service</a>.</p></div>
         </details>
         <details>
           <summary>Can I switch between {tiers.basic.name} and {tiers.premium.name}?</summary>
-          <div><p>Yes, from inside the app. Moving up mid-cycle is prorated so you only pay for the part of the month you are on the higher plan.</p></div>
+          <div><p>Yes, anytime in the app. Moving up mid-cycle is prorated, so you pay only for the part of the month you're on {tiers.premium.name}.</p></div>
         </details>
         <details>
-          <summary>What happens to my content if I cancel?</summary>
-          <div><p>You keep access to the app until the end of the period you have paid for. Your content stays in your own Notion, where it has lived all along. It sits in your workspace, under your account, and it stays there after you cancel, readable without Sondor.</p></div>
+          <summary>Is there a yearly plan?</summary>
+          <div><p>Yes. Pay yearly and get two months free: ${basicYear} a year for {tiers.basic.name}, ${premiumYear} for {tiers.premium.name}. You choose monthly or yearly when you subscribe in the app.</p></div>
         </details>
         <details>
-          <summary>Is there an annual plan?</summary>
-          <div><p>Yes. Pay for a year up front and you get {annual.label}: ${annualPrice(tiers.basic.price)} for {tiers.basic.name}, ${annualPrice(tiers.premium.price)} for {tiers.premium.name}. That is the same rate as ten monthly payments, covering twelve months. Monthly billing stays available on both plans at ${tiers.basic.price} and ${tiers.premium.price}, and you pick which one you want when you subscribe in the app.</p></div>
+          <summary>What if prices change?</summary>
+          <div><p>If we change our standard prices, we'll email you 30 days before the new price applies to you.</p></div>
         </details>
       </div>
     </div>
   </section>
 
-  <section class="section closing hero-field">
-    <div class="container">
-      <h2>Try the whole thing for {trial.days} days.</h2>
-      <Cta large center />
-    </div>
-  </section>
+  <ClosingBand tag="site-pricing-band" />
 
 </Layout>
+
+<script is:inline>
+  (function () {
+    var wrap = document.getElementById('plans');
+    if (!wrap) return;
+    wrap.addEventListener('change', function (event) {
+      var t = event.target;
+      if (t && t.name === 'billing') wrap.setAttribute('data-billing', t.value);
+    });
+  })();
+</script>
 
 <style>
   .page-head { padding-block: var(--s-20) var(--s-12); }
   .page-head .lede { margin-block-start: var(--s-6); max-width: var(--measure-wide); }
-  .plans { max-width: 62rem; align-items: stretch; }
   .plans-wrap { padding-block-start: var(--s-12); }
+
+  /* The billing switch: two options, the chosen one filled the way a checked box is (.check). */
+  .billing { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule-strong); border-radius: var(--radius); margin-block-end: var(--s-8); }
+  .billing-opt {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-5);
+    font-weight: 600; cursor: pointer; color: var(--text-muted);
+    transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+  .billing-opt:hover { color: var(--text); }
+  .billing-opt:has(input:checked) { background: var(--fog); color: var(--petrol); }
+  .billing-opt:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--radius); }
+
+  /* Monthly shows by default; Yearly when chosen. */
+  .py { display: none; }
+  .plans-wrap[data-billing="yearly"] .pm, .plans-wrap:has(input[value="yearly"]:checked) .pm { display: none; }
+  .plans-wrap[data-billing="yearly"] .py, .plans-wrap:has(input[value="yearly"]:checked) .py { display: block; }
+
+  .plans { max-width: 62rem; align-items: stretch; }
   .plan { display: grid; gap: var(--s-5); align-content: start; }
   .plan--premium { border-color: color-mix(in srgb, var(--steel) 60%, var(--fog) 20%); }
   .plan h2 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-h4); letter-spacing: 0; }
-  .price { display: flex; align-items: baseline; gap: var(--s-2); font-family: var(--font-display); }
-  .amount { font-size: var(--text-h1); line-height: 1; letter-spacing: -0.02em; }
-  .per { color: var(--text-muted); font-family: var(--font-body); }
-  /* Sits under the monthly figure rather than replacing it. Both prices are
-     always visible: no toggle, so neither billing period can hide the other. */
-  .price-annual { color: var(--text-muted); margin-block-start: calc(var(--s-2) * -1); }
+  .price { font-family: var(--font-display); font-size: var(--text-h3); line-height: 1.2; }
   .plan-summary { font-size: var(--text-lg); line-height: 1.5; }
   .includes { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); border-top: 1px solid var(--rule); padding-block-start: var(--s-5); }
   .includes li { padding-inline-start: 1.5rem; position: relative; }
   .includes li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 0.75rem; height: 1px; background: var(--rule-strong); }
-  .plans-cta { margin-block-start: var(--s-10); }
-  .plan-foot { margin-block-start: var(--s-8); max-width: var(--measure-wide); }
-  .closing { text-align: center; padding-block: var(--s-32) var(--s-24); border-top: 1px solid var(--rule-teal); border-bottom: 0; }
-  .closing h2 { margin-inline: auto; margin-block-end: var(--s-10); }
-  .closing :global(.cta) { margin-inline: auto; }
+  .plan-foot { margin-block-start: var(--s-8); max-width: var(--measure-wide); display: grid; gap: var(--s-2); }
+  #trial, #depth { scroll-margin-top: 5rem; }
 </style>

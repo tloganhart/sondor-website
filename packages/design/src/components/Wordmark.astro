@@ -1,0 +1,17 @@
+---
+/**
+ * Wordmark only, Fog Bone: the delivered wordmark lockup the app draws
+ * (sondor-app expo-app/components/brand/SondorLogo.tsx, "wordmark"), inlined so
+ * it needs no request. Used in the sondor.ai footer under the large mark.
+ */
+import svg from '../../assets/sondor-wordmark-fog.svg?raw';
+interface Props { height?: string; class?: string }
+const { height = '28px', class: cls = '' } = Astro.props;
+const inline = svg
+  .replace(/class="cls-1"/g, 'fill="currentColor"')
+  .replace('<svg ', `<svg role="img" aria-label="Sondor" focusable="false" style="height:${height};width:auto" `);
+---
+<span class={`wordmark ${cls}`} set:html={inline} />
+<style>
+  .wordmark { display: inline-flex; align-items: center; line-height: 0; color: var(--fog); }
+</style>

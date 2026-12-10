@@ -1,0 +1,76 @@
+---
+/**
+ * The sondor.ai footer (prompt 217). Its own component so the beta footer, which
+ * uses the shared packages/design Footer.astro, keeps exactly its output.
+ *
+ * "Download the desktop app" is hidden on phones (html.is-phone, set in
+ * layouts/Layout.astro). "Check a marked piece" renders only while
+ * proof.exampleVerifyUrl in config.ts holds a URL. Social links render only
+ * when switched on in config.ts; with none on, the row is not rendered.
+ */
+import Mark from '@sondor/design/components/Mark.astro';
+import Wordmark from '@sondor/design/components/Wordmark.astro';
+import { contact, urls, proof, social } from '@sondor/design/config';
+
+const year = new Date().getFullYear();
+const socialOn = social.filter((s) => s.on && s.url);
+---
+<footer class="site-footer">
+  <div class="container top">
+    <div class="cols">
+      <div class="col">
+        <p class="eyebrow">Product</p>
+        <ul>
+          <li><a href="/pricing">Pricing</a></li>
+          <li class="phone-hide"><a href="/download">Download the desktop app</a></li>
+          <li><a href={urls.app}>Log in</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <p class="eyebrow">Learn</p>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/questions">Questions</a></li>
+          {proof.exampleVerifyUrl && <li><a href={proof.exampleVerifyUrl}>Check a marked piece</a></li>}
+        </ul>
+      </div>
+    </div>
+    <div class="brand">
+      <Mark class="brand-mark" />
+      <Wordmark height="28px" />
+      <p class="muted small">Sondor, the writing tool that refuses to write for you.</p>
+      {socialOn.length > 0 && (
+        <ul class="social">
+          {socialOn.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}
+        </ul>
+      )}
+      <ul class="plain">
+        <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+      </ul>
+      <p class="muted small">&copy; {year} Sondor LLC</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--rule); padding-block: var(--s-16) var(--s-10); margin-block-start: var(--s-16); }
+  .top { display: grid; gap: var(--s-12); grid-template-columns: 1fr; }
+  @media (min-width: 48em) { .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+  .cols { display: grid; gap: var(--s-10); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand { display: grid; gap: var(--s-3); align-content: start; justify-items: start; }
+  @media (min-width: 48em) { .brand { justify-items: end; text-align: right; } }
+  .brand :global(.brand-mark) { width: 4.5rem; height: auto; color: var(--fog); }
+  ul { list-style: none; padding: 0; margin: var(--s-2) 0 0; display: grid; gap: 0; }
+  .brand ul { margin: 0; }
+  .social { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+  /* Every footer link: the shared footer's treatment, muted then full text color with an underline. */
+  a {
+    display: inline-flex; align-items: center; min-height: 40px;
+    color: var(--text-muted); text-decoration: none;
+    transition: color var(--dur) var(--ease);
+  }
+  a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 0.2em; }
+  :global(html.is-phone) .phone-hide { display: none; }
+</style>

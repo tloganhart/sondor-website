@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Cta from '../components/Cta.astro';
+import ClosingBand from '../components/ClosingBand.astro';
 
 const title = 'About Sondor and the writer who built it out of necessity';
 const description = 'Built by one content creator who wanted the efficiency of AI without handing over his voice. The founder story in his own words, and why Socrates was the fix.';
@@ -54,16 +54,18 @@ const description = 'Built by one content creator who wanted the efficiency of A
   <section class="section section--rule">
     <div class="container narrow prose">
       <h2>How Sondor is run</h2>
-      <p>Sondor is a small, independent product built by one person. What gets built is whatever makes the interview better and the output more honestly yours. Your content lives in your own Notion workspace, where you own it, which is a technical choice and also a statement about who it belongs to. If you have a question that the site does not answer, <a href="mailto:hello@sondor.ai">hello@sondor.ai</a> reaches Logan directly.</p>
+      <p>Sondor is a small, independent product built by one person. Logan is a truck driver, so he builds it between loads, at stops and on his days off.</p>
+      <p>In Logan's words:</p>
+      <blockquote class="quote">
+        <p>I believe AI is an amazing tool for mechanical work, the mindless, robotic tasks it can do far faster than we can, which frees you up for what you love. It should never be used to outsource your voice, thinking, creativity or agency. Building Sondor is that principle in practice. I did the imagining, the thinking and every important decision about what Sondor does and how. AI carried out that vision in code, and let me build Sondor on my own in a fraction of the time a team writing code by hand would have taken.</p>
+      </blockquote>
+      <p>What gets built is whatever makes the interview better and the output more honestly yours.</p>
+      <p>Your pieces, transcripts, saved ideas and voice model are stored in your own Notion workspace, where you own them. That's a technical choice, and also a statement about who your work belongs to.</p>
+      <p>If you have a question the site doesn't answer, <a href="mailto:hello@sondor.ai">hello@sondor.ai</a> reaches Logan directly.</p>
     </div>
   </section>
 
-  <section class="section closing hero-field">
-    <div class="container">
-      <h2>Find out what you have been meaning to say.</h2>
-      <Cta large center />
-    </div>
-  </section>
+  <ClosingBand tag="site-about-band" />
 
 </Layout>
 
@@ -93,7 +95,6 @@ const description = 'Built by one content creator who wanted the efficiency of A
   .story .sign { font-size: var(--text-h3); margin-block-start: var(--s-10); }
   .pull { display: grid; gap: var(--s-4); }
   .pull .serif { font-size: clamp(1.375rem, 1.15rem + 1vw, 2rem); line-height: 1.35; max-width: var(--measure-wide); }
-  .closing { text-align: center; padding-block: var(--s-32) var(--s-24); border-top: 1px solid var(--rule-teal); border-bottom: 0; }
-  .closing h2 { margin-inline: auto; margin-block-end: var(--s-10); max-width: 24ch; }
-  .closing :global(.cta) { margin-inline: auto; }
+  /* Logan's words in section 4, set apart as a quotation. */
+  .quote { border-inline-start: 2px solid var(--rule-strong); padding-inline-start: var(--s-5); }
 </style>

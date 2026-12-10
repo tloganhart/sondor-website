@@ -60,14 +60,56 @@ export const depth = {
   packageDays: 30,
 } as const;
 
+const TRIAL_DAYS = 14;
+
 export const trial = {
-  days: 14,
+  days: TRIAL_DAYS,
   cardRequired: false,
   /** Where "Start your free trial" sends people. Payment and trial start live in the app, never on the website. */
   url: 'https://sondor.app',
   ctaLabel: 'Start your free trial',
-  ctaNote: 'No credit card required. 14 days.',
+  /**
+   * The two lines under the trial button on sondor.ai: under the hero and every
+   * closing band, and once under both Pricing cards (prompt 217, Logan's approved
+   * copy, word for word).
+   */
+  ctaLines: [
+    `${TRIAL_DAYS} days free. No credit card. All you need is a free Notion account.`,
+    'Runs in a browser on any computer, Windows or Mac.',
+  ],
 } as const;
+
+/**
+ * The trial link with its ?from= tag (prompt 217). Each trial button on sondor.ai
+ * has its own tag, such as site-hero; each phone panel link adds the method, such
+ * as site-hero-copy. Website build 3 records the tag on the new account.
+ */
+export const trialHref = (tag: string): string => `${trial.url}/?from=${tag}`;
+
+/**
+ * The URL of one public verification page, shown as proof. While it is empty, the
+ * footer's "Check a marked piece" link is not rendered (prompt 217).
+ */
+export const proof = {
+  exampleVerifyUrl: '',
+} as const;
+
+/** The Windows installer, answered by functions/download/windows.js on sondor.ai. */
+export const download = {
+  windowsPath: '/download/windows',
+} as const;
+
+/**
+ * Social links for @sondorapp in the sondor.ai footer. Only entries switched on
+ * (and with a URL) render; with none on, the row does not render at all.
+ */
+export const social: readonly { name: string; url: string; on: boolean }[] = [
+  // LOGAN: fill in the Facebook page URL, then switch it on.
+  { name: 'Facebook', url: '', on: false },
+  { name: 'Instagram', url: 'https://www.instagram.com/sondorapp', on: false },
+  { name: 'TikTok', url: 'https://www.tiktok.com/@sondorapp', on: false },
+  { name: 'X', url: 'https://x.com/sondorapp', on: false },
+];
 
 export const beta = {
   cap: 100,

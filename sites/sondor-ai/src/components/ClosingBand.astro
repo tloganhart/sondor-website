@@ -1,0 +1,22 @@
+---
+/**
+ * The closing band, the same on every page (prompt 217, Home section 12): the
+ * tagline, the trial button and the two lines under it. `tag` is this page's
+ * band button's ?from= tag, such as site-home-band.
+ */
+import Cta from './Cta.astro';
+import { tagline } from '@sondor/design/config';
+interface Props { tag: string }
+const { tag } = Astro.props;
+---
+<section class="section closing hero-field">
+  <div class="container">
+    <h2>{tagline}</h2>
+    <Cta {tag} large center />
+  </div>
+</section>
+<style>
+  .closing { text-align: center; padding-block: var(--s-32) var(--s-24); border-top: 1px solid var(--rule-teal); border-bottom: 0; }
+  .closing h2 { margin-inline: auto; margin-block-end: var(--s-10); max-width: 22ch; }
+  .closing :global(.cta) { margin-inline: auto; }
+</style>

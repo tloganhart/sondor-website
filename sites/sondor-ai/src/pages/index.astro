@@ -1,267 +1,213 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Cta from '../components/Cta.astro';
-import SectionHead from '../components/SectionHead.astro';
+import ClosingBand from '../components/ClosingBand.astro';
 import Placeholder from '@sondor/design/components/Placeholder.astro';
 import Mark from '@sondor/design/components/Mark.astro';
-import { tiers, trial, tagline, annual, annualPrice } from '@sondor/design/config';
+import { tiers } from '@sondor/design/config';
 
 const title = 'Sondor | The writing tool that refuses to write for you';
-const description = 'Sondor turns what you say or type into finished pieces. Every word is yours and nothing is generated, with a provenance mark any reader can check. Free 14 days.';
+const description = 'Sondor interviews you and builds the piece from your answers. Every word is one you said or typed, with a mark anyone can verify. 14 days free, no card.';
+
+// Section 2 (proof you can open) is not built: the mark on a published piece is
+// not a linked badge in the app today, so it cannot be reproduced faithfully
+// (prompt 217, step c2). config.ts proof.exampleVerifyUrl is kept for it.
 ---
 <Layout {title} {description}>
 
-  <!-- Hero. Four questions in one screen: what, who, why trust, what next. -->
+  <!-- 1. Hero, the same on every device. -->
   <section class="hero hero-field">
     <Mark class="watermark" />
     <div class="container">
-      <p class="serif-italic tagline">{tagline}</p>
-      <h1>A writing tool that refuses to write for you. It interviews you and builds from your own words.</h1>
+      <h1>Every word in your piece is one you said or typed.</h1>
       <span class="ink" aria-hidden="true"></span>
-      <p class="lede">Every word in the finished piece is one you said or typed. Built for writers who are done with AI slop.</p>
+      <p class="lede">Sondor is the writing tool that refuses to write for you. It interviews you, builds the piece from your answers, and gives it a mark anyone can verify.</p>
       <div class="hero-cta">
-        <Cta large />
+        <Cta tag="site-hero" large />
+      </div>
+      <div class="hero-media">
+        <Placeholder label="A finished piece beside its verification page" size="1600 × 1000 px, 16:10" ratio="16 / 10" />
       </div>
     </div>
   </section>
 
-  <!-- The enemy, named, then what Sondor stands for. -->
+  <!-- 3. Three pillars. -->
+  <section class="section section--rule">
+    <div class="container grid grid-3 pillars">
+      <div class="pillar">
+        <h3>Your words, guaranteed</h3>
+        <p>Sondor writes none of the prose in your piece. The mark lets anyone verify it.</p>
+      </div>
+      <div class="pillar">
+        <h3>Being asked brings out better thinking</h3>
+        <p>A good question gets more out of you than a blank page does. Sondor's interview tailors every question to you as you answer.</p>
+      </div>
+      <div class="pillar">
+        <h3>Your work stays yours</h3>
+        <p>Your pieces, transcripts and voice model are stored in your own Notion workspace. Open them anytime, even if you stop using Sondor.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. What the mark proves. -->
   <section class="section section--rule">
     <div class="container grid grid-split">
-      <SectionHead title="You can hear the slop now. So can your readers." />
       <div class="prose">
-        <p>Somewhere in the last two years, generated writing became easy to spot. The phrasing runs a little too smooth. The structure arrives a little too tidy. Readers notice, and once they notice, they stop trusting the byline. Writers notice too, and many have quietly stopped publishing rather than add more of it. Now the platforms are pushing back.</p>
-        <p>The tools that caused this all work the same way. You give them a prompt and they hand you a pile of words you never said. Even apps that promise to capture your own voice, interview and all, end up writing the post for you. That is the category Sondor was built to refuse.</p>
-        <p>Your voice is too valuable to outsource. When AI writes for you, you sound like everyone else letting AI write for them, and there are more of them every month. The more creators lean on these tools, the more alike their feeds read. The way to stand out is to hold on to the one thing a model can't replace: your own voice.</p>
-        <p>Sondor starts from the other end. It asks you questions, the way a good interviewer or a patient friend would, and it treats your answers as the only material worth using. What comes out is your thinking, in your phrasing, arranged so it reads well. Sharper than you would have managed at midnight with a blank page. Still unmistakably yours.</p>
+        <h2>What the mark proves</h2>
+        <p>Any finished piece you sign for can carry a mark that links to a public page anyone can open. The page shows what help Sondor gave, such as proofreading, how the words got there, whether captured in a session, typed in the editor or transcribed from a recording, and your signed promise that the ideas and prose are yours.</p>
+        <p>We're upfront about the limit. Sondor vouches for its own part, but it can't see where your words came from before you said or typed them. That part rests on your promise, and the page says so plainly.</p>
+        <p>Every fact Sondor states on that page is one it knows for certain, and you sign for the rest.</p>
       </div>
+      <Placeholder label="A verification page" size="1600 × 1000 px, 16:10" ratio="16 / 10" />
     </div>
   </section>
 
-  <!-- How it works, as a method narrative. The value is a process, so this section is long on purpose. -->
-  <section class="section section--rule" id="how">
-    <div class="container">
-      <SectionHead eyebrow="How it works" title="It starts with a question and keeps asking" lede="A session has three parts. You do the talking in the first one." />
-
-      <div class="grid grid-3 steps">
-        <div class="step raised raised--lift">
-          <p class="step-n serif">1</p>
-          <h3>Sondor asks</h3>
-          <p>You pick a topic, or let Sondor pick one from the map of what you have already said you care about. Then it interviews you. Follow-up questions, pushback where your answer was vague, a request for the story behind a claim. You talk or type. Most people talk.</p>
-        </div>
-        <div class="step raised raised--lift">
-          <p class="step-n serif">2</p>
-          <h3>Your words are kept</h3>
-          <p>The transcript is the raw material and it stays yours, word for word, in your own Notion workspace. Sondor also learns from it: your phrasing, your recurring ideas, the way you open and close a thought. That profile gets sharper with every session.</p>
-        </div>
-        <div class="step raised raised--lift">
-          <p class="step-n serif">3</p>
-          <h3>A piece is assembled</h3>
-          <p>Sondor arranges what you said into a finished piece. Nothing in it is generated. When two of your thoughts need a line to join them, Sondor asks you for it. Publish the piece, or run the same words through a different format later.</p>
-        </div>
-      </div>
-
-      <div class="transcript-wrap raised">
-        <p class="eyebrow">What an exchange looks like</p>
-        <div class="transcript" aria-label="Sample exchange from a session">
-          <div class="turn">
-            <p class="who">Sondor</p>
-            <p class="what">You said you stopped posting as much. What changed?</p>
-          </div>
-          <div class="turn turn--you turn--kept">
-            <p class="who">You</p>
-            <p class="what">I knew I wanted to write longer-form content. I knew it was a way to express more complex and deep ideas in a format my normal punchy one-liners just couldn't tap into, but I struggled to find the time to carve out a real sit-down-and-write session.</p>
-          </div>
-          <div class="turn">
-            <p class="who">Sondor</p>
-            <p class="what">So the ideas were there and the sitting down was the problem. What did the ideas look like before they got written?</p>
-          </div>
-        </div>
-        <p class="small muted caption">The answer is the founder's, word for word, from the session that produced the story on the <a class="link" href="/about">About page</a>. The questions are the kind Sondor asks. The marked answer is what gets kept.</p>
-      </div>
-
-      <div class="media">
-        <Placeholder label="Screen-share clip of a live session, from first question to finished piece" size="1600 × 900 px, 16:9, MP4 under 8 MB or a poster image" ratio="16 / 9" />
-      </div>
-    </div>
-  </section>
-
-  <!-- Outcomes, and the refusals. Features described as what you end up with. -->
-  <section class="section section--rule">
-    <div class="container grid grid-2">
-      <div class="raised">
-        <SectionHead title="What you end up with" />
-        <div class="rows">
-          <div class="row"><p class="row-label">Finished pieces</p><p>Posts, essays, scripts, threads. Assembled from your transcript, in your order or a better one, ready to publish or to edit further.</p></div>
-          <div class="row"><p class="row-label">A provenance mark</p><p>A finished piece can carry a mark reading 100% verbatim, no AI prose. Anyone can open its page and check the piece against what Sondor did and the promise you signed that the ideas and prose are yours. A tool that writes for you cannot offer it.</p></div>
-          <div class="row"><p class="row-label">A voice profile</p><p>A record of how you actually write and talk, built from what you said rather than from a questionnaire. It informs every later session.</p></div>
-          <div class="row"><p class="row-label">A topical map</p><p>The territory of what you think about, drawn from your own sessions. It shows you where you have depth and where you keep circling.</p></div>
-          <div class="row"><p class="row-label">Your own Notion</p><p>Everything lives in your workspace, under your account. Cancel and it all stays exactly where it is.</p></div>
-        </div>
-      </div>
-      <div class="raised">
-        <SectionHead title="What Sondor will not do" />
-        <div class="rows">
-          <div class="row"><p class="row-label">Write from a prompt</p><p>There is no box where you type a topic and receive a draft. If you did not say or type it, it does not go in.</p></div>
-          <div class="row"><p class="row-label">Invent an opinion</p><p>When your answer left a gap, Sondor asks you another question. It never fills the gap with a position you did not take.</p></div>
-          <div class="row"><p class="row-label">Fill in the seams</p><p>When two of your thoughts need a bridge, Sondor asks you to write it. It can suggest a direction. The words are yours.</p></div>
-          <div class="row"><p class="row-label">Train on your work</p><p>Your transcripts and pieces are not used to train models. They are yours, and they stay in your Notion.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Who it is for, and who it is not for. -->
+  <!-- 6. Where your work lives. -->
   <section class="section section--rule band">
     <div class="container grid grid-split">
-      <SectionHead title="Who this is for" />
       <div class="prose">
-        <p>Writers and creators who publish under their own name and want it to stay recognizably theirs. People who have more ideas than sitting-down time. People who explain something perfectly out loud and then lose it at the keyboard. Anyone who has caught themselves about to paste a prompt into a chatbot and felt a little sick about it.</p>
-        <p>It is a poor fit if you want thirty posts from one sentence. Sondor will ask you thirty questions instead, and the piece at the end will take you longer than a paste. That is the trade, and it is the whole point.</p>
+        <h2>Where your work lives</h2>
+        <p>Sondor stores your pieces, transcripts, saved ideas and voice model in your own Notion workspace, under your own Notion account. You can open all of it in Notion anytime.</p>
+        <p>If your trial ends and you don't subscribe, or you stop using Sondor later, everything you made stays right there.</p>
       </div>
+      <Placeholder label="Sondor's pages in Notion" size="1600 × 1000 px, 16:10" ratio="16 / 10" />
     </div>
   </section>
 
-  <!-- Pricing summary. Full detail and trial terms on /pricing. -->
-  <section class="section section--rule" id="pricing">
-    <div class="container">
-      <SectionHead eyebrow="Pricing" title="Two plans, one method" lede={`Both start with a ${trial.days}-day free trial that includes the ${tiers.premium.name} tools. No card to start.`} />
-      <div class="grid grid-2 plans">
-        <div class="plan raised raised--lift">
-          <h3>{tiers.basic.name}</h3>
-          <p class="price"><span class="amount">${tiers.basic.price}</span><span class="per">/month</span></p>
-          <p class="price-annual">or ${annualPrice(tiers.basic.price)} a year, {annual.label}</p>
-          <p>{tiers.basic.summary} Interviews, voice profile, topical map, assembly, repurposing, provenance mark.</p>
-        </div>
-        <div class="plan raised raised--lift">
-          <h3>{tiers.premium.name}</h3>
-          <p class="price"><span class="amount">${tiers.premium.price}</span><span class="per">/month</span></p>
-          <p class="price-annual">or ${annualPrice(tiers.premium.price)} a year, {annual.label}</p>
-          <p>{tiers.premium.summary} Everything in {tiers.basic.name}, plus a separate voice for each brand.</p>
-        </div>
-      </div>
-      <p class="plans-link"><a class="link" href="/pricing">Full pricing and trial terms</a></p>
+  <!-- 7. Is Sondor for you? -->
+  <section class="section section--rule">
+    <div class="container narrow prose">
+      <h2>Is Sondor for you?</h2>
+      <p>It's for you if:</p>
+      <ul>
+        <li>You've felt the pull to let AI write for you, and it never sat right.</li>
+        <li>An AI draft didn't sound like you, so you rewrote it.</li>
+        <li>Someone has asked whether AI wrote your post.</li>
+        <li>You have the ideas, but getting them into a finished piece is where you get stuck.</li>
+        <li>Your name goes on what you publish.</li>
+      </ul>
     </div>
   </section>
 
-  <!-- Objections, answered directly. Six at most. -->
+  <!-- 8. Why I built Sondor. -->
+  <section class="section section--rule band">
+    <div class="container grid grid-split founder">
+      <div class="prose story">
+        <h2>Why I built Sondor</h2>
+        <p>I've been a content creator for years, with multiple brands and platforms all vying for my attention. Leaning on AI to write made me feel like a hypocrite, adding to the AI slop I couldn't stand. So I made Sondor, a way to get AI's help without letting it write for me. I'm a truck driver, so I had to build it between loads, at stops and on my days off.</p>
+        <p>And what I've created is useful enough that I use it daily to help me create my content. I realized, if it's helpful for me, it will be helpful for others. It would almost be wrong to keep it to myself. So I decided to share it with the world, in hopes that it will serve as a powerful tool to help people tap into the latest technology to refine and amplify their voice, rather than outsourcing it.</p>
+        <p><a class="link" href="/about">Read the whole story</a></p>
+      </div>
+      <figure class="photo">
+        <img
+          src="/founder-logan-hart.webp"
+          alt="Logan Hart, who built Sondor: a bearded man in a cream knit sweater, resting his chin on his hand and smiling slightly, in front of shelves of books."
+          width="1600"
+          height="2000"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="muted small">Logan Hart, founder</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 10. Pricing in brief. -->
+  <section class="section section--rule">
+    <div class="container narrow prose">
+      <p>After your free trial, plans start at ${tiers.basic.price} a month.</p>
+      <p>Pay yearly and get two months free.</p>
+      <p><a class="link" href="/pricing">See plans and pricing</a></p>
+    </div>
+  </section>
+
+  <!-- 11. Fair questions, collapsed. -->
   <section class="section section--rule band">
     <div class="container grid grid-split">
-      <SectionHead title="Fair questions" />
-      <div class="faq raised raised--tight">
-        <details>
-          <summary>Why pay for this when ChatGPT is free?</summary>
-          <div>
-            <p>Because they do different jobs. A chatbot writes text for you, and readers can increasingly tell. Sondor gets text out of you, keeps it intact, and organizes it. If you want something written on your behalf, a chatbot is cheaper and faster. If you want to publish more of your own thinking without spending your evenings typing it, that is what this is for.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Is it really my writing, or is AI doing it underneath?</summary>
-          <div>
-            <p>AI runs the interview and does the arranging. It does not write the sentences. Every word in a finished piece is one you said or typed. When a piece needs a line to join two thoughts, Sondor asks you for it. The closest it comes to choosing your words is a proofreading fix or a synonym for a single word, and you take or leave each one. A finished piece can carry a provenance mark reading 100% verbatim, no AI prose.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Where does my content live? Who can see it?</summary>
-          <div>
-            <p>In your own Notion workspace, under your own Notion account. Your transcripts and finished pieces live in your own Notion. Sondor holds your login, an encrypted connection to your Notion, billing records, and the few working records some features need, all listed in the Privacy Policy. None of it is used to train anything. If you cancel, or if Sondor disappeared tomorrow, your content would still be sitting in your Notion. The <a href="/privacy">privacy policy</a> spells this out.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Why is there no free tier?</summary>
-          <div>
-            <p>The value shows up after a few real sessions, and each session costs real money to run. A {trial.days}-day trial with the full {tiers.premium.name} tools lets you find out whether it works for you without a card on file. A permanent free plan would mean building a worse product for the people who pay.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Other tools interview me too. What's different?</summary>
-          <div>
-            <p>Many tools now start with an interview. Most of them then write the post themselves, in a voice modeled on yours. Sondor stops at your words. It selects, orders and trims what you said or typed, and when a line is missing, it asks you for it. Every word in the finished piece is yours, and the provenance mark lets a reader check.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Do I have to be good at talking?</summary>
-          <div>
-            <p>No. You have to be willing to answer questions. Rambling answers work well, because Sondor asks follow-ups and pulls the sharp parts out of the ramble. Typed answers work too. The only thing that does not work is having nothing to say about the topic, and Sondor will tell you when that is what is happening rather than fill it in.</p>
-          </div>
-        </details>
+      <h2>Fair questions</h2>
+      <div>
+        <div class="faq raised raised--tight">
+          <details>
+            <summary>Can't I just use regular AI?</summary>
+            <div>
+              <p>You can prompt regular AI to interview you, and a good prompt will ask decent questions. When it turns your answers into a post, though, the AI still does the writing, and nothing shows which words were yours. Sondor builds the piece only from what you said or typed, then gives it a mark anyone can verify. Its interview runs on an extensive methodology drawn from four disciplines, with questions tailored to you in real time. One session also yields and saves new ideas in your own words, ready to become future pieces, and Sondor learns how you think and write across eleven layers, so each session builds on the last. And everything is stored in your own Notion workspace.</p>
+              <p><a class="link" href="/questions#q1">Read the full answer</a></p>
+            </div>
+          </details>
+          <details>
+            <summary>If every word is mine, won't it read like a transcript?</summary>
+            <div>
+              <p>No. Sondor works through your answers the way an editor would: it picks the strongest passages, puts them in order and leaves the rest in the transcript, where you can see all of it and pull anything back in. And you can still edit the final piece.</p>
+              <p>Where two passages need a join, Sondor marks the spot and you write it, with directions if you want them. Then the review flags weak spots and anything that wanders, and a proofread fixes spelling, punctuation and grammar without adding a word.</p>
+              <p>The result reads like something you wrote, because you did.</p>
+            </div>
+          </details>
+          <details>
+            <summary>I write better than I talk. Does that matter?</summary>
+            <div>
+              <p>Not at all. Typed answers count exactly like spoken ones, since every word in the piece is one you said or typed. You can also mix the two, talking when it's easier and typing when it isn't.</p>
+              <p>Already have writing of your own? You can build new pieces from it, or write a piece straight in the editor, and either one can carry the mark.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Do I need Notion?</summary>
+            <div>
+              <p>Yes, and a free Notion account works. Sondor stores your pieces, transcripts and voice model in your own Notion workspace, so your work is yours and you can open it in Notion anytime, even if you stop using Sondor.</p>
+              <p>You don't need to know Notion. Sondor sets up everything it needs in your workspace when you connect, and you do your work in the app.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Who sees my writing, and is it used to train AI?</summary>
+            <div>
+              <p>Your writing is stored in your own Notion workspace, under your own Notion account, so who sees it there is up to you, and Sondor reaches only what you share with it. Sondor's servers also keep some of your words where a feature needs them, like a copy of a session in progress so you can pick it up on another device. The <a class="link" href="/privacy">Privacy Policy</a> lists exactly what, and for how long.</p>
+              <p>To run your sessions, your words pass through the services Sondor relies on, such as Anthropic, whose AI runs the interview, and AssemblyAI, which turns your voice into text. The <a class="link" href="/privacy">Privacy Policy</a> names each one.</p>
+              <p>Sondor doesn't use your writing to train AI, and under Anthropic's terms, what Sondor sends it isn't used to train its models either. A verification page goes public only if you choose to publish one.</p>
+            </div>
+          </details>
+        </div>
+        <p class="all-questions"><a class="link" href="/questions">See all questions</a></p>
       </div>
     </div>
   </section>
 
-  <!-- Founder note, short. Full story on About. -->
-  <section class="section section--rule">
-    <div class="container narrow">
-      <p class="eyebrow">From the founder</p>
-      <blockquote class="founder-note">
-        <p class="serif">"So no matter how strong that pull to lean on these tools felt, it never quite felt right. I felt like a hypocrite, participating in something I so palpably loathed to see from others."</p>
-        <p class="serif">"So that's where the initial idea was born: how can I use AI to help me write more efficiently, without telling it to write for me?"</p>
-        <footer>
-          <p>Logan Hart, founder. <a class="link" href="/about">The whole story, and why the Socratic method turned out to be the answer</a>.</p>
-        </footer>
-      </blockquote>
-    </div>
-  </section>
-
-  <!-- Closing CTA. Same action as the top. -->
-  <section class="section closing hero-field">
-    <div class="container">
-      <h2>Your next piece starts with a question.</h2>
-      <Cta large center />
-    </div>
-  </section>
+  <!-- 12. Closing band. -->
+  <ClosingBand tag="site-home-band" />
 
 </Layout>
 
 <style>
   .hero { padding-block: clamp(var(--s-16), 12vw, var(--s-32)) var(--s-20); }
-  /* 24ch, not 20ch: at full size the headline breaks into 3 lines instead of
-     4, which alone gives back one full headline line of height. */
   .hero h1 { max-width: 24ch; }
-  .tagline { color: var(--text-muted); font-size: var(--text-lg); margin-block-end: var(--s-6); }
   .hero .lede { max-width: var(--measure); margin-block-end: var(--s-10); }
   .hero .ink { margin-block: var(--s-8) var(--s-8); }
+  .hero-media { margin-block-start: var(--s-16); max-width: 60rem; }
 
-  /* THE HERO FITS A SHORT WINDOW. The spacing above scales with the window's
-     WIDTH, so a wide-but-short screen (1920 at Windows' 125% scaling is
-     1536x702 in CSS pixels, after browser chrome) got the maximum padding and
-     pushed the button below the fold. On windows up to 56em tall this tightens
-     the vertical rhythm and lets the headline shrink with the height, so the
-     whole hero, button included, fits. Taller windows are untouched. */
+  /* THE HERO FITS A SHORT WINDOW (kept from the earlier hero): on windows up to
+     56em tall the vertical rhythm tightens and the headline shrinks with the
+     height, so the button stays above the fold. Taller windows are untouched. */
   @media (max-height: 56em) {
     .hero { padding-block: var(--s-10) var(--s-10); }
     .hero h1 { font-size: min(var(--text-h1), 10vh); }
-    .tagline { margin-block-end: var(--s-4); }
     .hero .ink { margin-block: var(--s-6) var(--s-6); }
     .hero .lede { margin-block-end: var(--s-8); }
   }
 
-  .steps { margin-block-end: var(--s-12); gap: var(--s-6); }
-  .step { display: grid; gap: var(--s-3); align-content: start; }
-  .step-n { font-size: var(--text-h2); line-height: 1; color: var(--text-muted); }
-  .step h3 { font-size: var(--text-h4); font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
+  .pillars { gap: var(--s-8); }
+  .pillar { display: grid; gap: var(--s-3); align-content: start; }
+  .pillar h3 { font-size: var(--text-h4); font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
 
-  .transcript-wrap { display: grid; gap: var(--s-6); margin-block-end: var(--s-12); max-width: 60rem; }
-  .transcript-wrap .transcript { max-width: none; }
-  .caption { max-width: var(--measure-wide); }
-  .media { max-width: 60rem; }
+  .grid-split { align-items: center; }
+  .founder { align-items: start; }
+  .photo { display: grid; gap: var(--s-3); justify-self: end; width: 100%; max-width: 26rem; }
+  .photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: var(--radius-lg);
+  }
+  @media (max-width: 48em) { .photo { justify-self: start; } }
 
-  .plans { max-width: 60rem; gap: var(--s-6); }
-  .plan { display: grid; gap: var(--s-3); align-content: start; }
-  .plan h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-h4); letter-spacing: 0; }
-  .price { display: flex; align-items: baseline; gap: var(--s-1); font-family: var(--font-display); }
-  .amount { font-size: var(--text-h2); line-height: 1; }
-  .per { color: var(--text-muted); font-family: var(--font-body); }
-  /* Under the monthly figure, never instead of it. No toggle, so both billing
-     periods stay on screen together. */
-  .price-annual { color: var(--text-muted); font-size: var(--text-sm); }
-  .plans-link { margin-block-start: var(--s-10); }
-
-  .founder-note { display: grid; gap: var(--s-6); }
-  .founder-note .serif { font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem); line-height: 1.4; max-width: var(--measure-wide); }
-  .founder-note footer p { color: var(--text-muted); }
-
-  .closing { text-align: center; padding-block: var(--s-32) var(--s-24); border-top: 1px solid var(--rule-teal); border-bottom: 0; }
-  .closing h2 { margin-inline: auto; margin-block-end: var(--s-10); max-width: 22ch; }
-  .closing :global(.cta) { margin-inline: auto; }
+  .all-questions { margin-block-start: var(--s-6); }
 </style>

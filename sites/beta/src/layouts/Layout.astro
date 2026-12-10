@@ -3,9 +3,11 @@ import Head from '@sondor/design/components/Head.astro';
 import Header from '@sondor/design/components/Header.astro';
 import Footer from '@sondor/design/components/Footer.astro';
 
-interface Props { title: string; description: string; noindex?: boolean }
+interface Props { title: string; description?: string; noindex?: boolean }
 const { title, description, noindex } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// The address without ".html" (prompt 217): /terms, never /terms.html, and / for the home page.
+const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+const canonical = new URL(cleanPath, Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">

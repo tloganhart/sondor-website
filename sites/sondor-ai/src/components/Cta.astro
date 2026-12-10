@@ -1,10 +1,21 @@
 ---
-/** Primary call to action. One action on the whole site: start the free trial. */
-import { trial } from '@sondor/design/config';
-interface Props { center?: boolean; large?: boolean; label?: string; note?: string | false }
-const { center = false, large = false, label = trial.ctaLabel, note = trial.ctaNote } = Astro.props;
+/**
+ * Primary call to action. One action on the whole site: start the free trial.
+ *
+ * `tag` is this button's ?from= tag (prompt 217). On a computer the link goes to
+ * sondor.app with the tag; on a phone the click opens the handoff panel instead
+ * (components/PhonePanel.astro reads data-trial). `lines` shows the two lines
+ * under the button; Pricing's cards turn them off and show them once below.
+ */
+import { trial, trialHref } from '@sondor/design/config';
+interface Props { tag: string; center?: boolean; large?: boolean; lines?: boolean }
+const { tag, center = false, large = false, lines = true } = Astro.props;
 ---
 <div class={`cta ${center ? 'cta--center' : ''}`}>
-  <a class={`btn btn-primary ${large ? 'btn-lg' : ''}`} href={trial.url}>{label}</a>
-  {note && <p class="note">{note} <a class="link" href="/pricing#trial">Trial terms</a></p>}
+  <a class={`btn btn-primary ${large ? 'btn-lg' : ''}`} href={trialHref(tag)} data-trial={tag}>{trial.ctaLabel}</a>
+  {lines && (
+    <div class="note">
+      {trial.ctaLines.map((line) => <p>{line}</p>)}
+    </div>
+  )}
 </div>

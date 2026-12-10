@@ -1,0 +1,21 @@
+---
+// beta.sondor.ai had no 404 page, so Cloudflare Pages answered unknown paths with
+// the home page and a 200. This page makes them a 404 (prompt 217). No meta
+// description was approved for it, so none is rendered.
+import Layout from '../layouts/Layout.astro';
+const title = 'Page not found on beta.sondor.ai';
+---
+<Layout {title} noindex>
+  <section class="section hero-field">
+    <div class="container narrow stack">
+      <h1>That page isn't here.</h1>
+      <p class="lede">The address may be wrong, or the page may have moved.</p>
+      <p class="links"><a class="link" href="/">Go to the beta page</a></p>
+    </div>
+  </section>
+</Layout>
+<style>
+  .section { padding-block: var(--s-32) var(--s-24); }
+  .links { margin-block-start: var(--s-8); }
+  .links a { display: inline-flex; min-height: 44px; align-items: center; }
+</style>

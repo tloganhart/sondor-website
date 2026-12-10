@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { download } from '@sondor/design/config';
+
+const title = 'Download Sondor for your computer';
+const description = 'Get the Sondor desktop app for Windows, or use Sondor in a browser on any computer.';
+---
+<Layout {title} {description}>
+  <section class="section page-head hero-field">
+    <div class="container narrow stack">
+      <h1>Download Sondor</h1>
+      <p class="lede">Get the desktop app, or use Sondor in a browser on any computer at sondor.app.</p>
+      <p class="actions"><a class="btn btn-secondary btn-lg" href={download.windowsPath}>Download for Windows</a></p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head { padding-block: var(--s-24) var(--s-20); }
+  .actions { margin-block-start: var(--s-8); }
+</style>

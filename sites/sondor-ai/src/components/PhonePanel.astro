@@ -1,0 +1,204 @@
+---
+/**
+ * The phone handoff panel and the bar that follows the scroll (prompt 217).
+ *
+ * Sondor only works on a computer, so on a phone every "Start your free trial"
+ * button (anything carrying data-trial) opens this panel instead of going to
+ * sondor.app. "Phone" is decided by the inline script in layouts/Layout.astro,
+ * which applies the app's own rule (sondor-app expo-app/lib/phoneBrowser.ts,
+ * isPhoneBrowserFor) and marks <html class="is-phone">.
+ *
+ * The four buttons work as the app's phone screen does
+ * (expo-app/screens/PhoneComputerScreen.tsx), with the app's email and reminder
+ * text. Each link carries the button that opened the panel plus the method, for
+ * example ?from=site-hero-copy. The panel collects nothing and sends nothing to
+ * Sondor.
+ *
+ * Without JavaScript the panel never opens and every trial button is an ordinary
+ * link to sondor.app.
+ */
+import { trial, trialHref } from '@sondor/design/config';
+---
+<dialog id="phone-panel" class="phone-panel" aria-labelledby="phone-panel-title">
+  <div class="panel-body">
+    <button type="button" class="panel-close" data-panel-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
+    <h2 id="phone-panel-title">Sondor only works on a computer</h2>
+    <p>To start your free trial, type sondor.app into a browser on your computer, or choose how you'd like to continue:</p>
+    <div class="panel-actions">
+      <button type="button" class="btn btn-primary" data-panel="share" hidden>Share</button>
+      <button type="button" class="btn btn-primary" data-panel="copy">Copy link</button>
+      <button type="button" class="btn btn-secondary" data-panel="email">Email it to myself</button>
+      <button type="button" class="btn btn-secondary" data-panel="remind">Remind me</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="phone-bar">
+  <a class="btn btn-primary" href={trialHref('site-bar')} data-trial="site-bar">{trial.ctaLabel}</a>
+</div>
+
+<script is:inline define:vars={{ base: trialHref('') }}>
+  (function () {
+    var root = document.documentElement;
+    var dialog = document.getElementById('phone-panel');
+    if (!dialog) return;
+    // The app's text (sondor-app expo-app/lib/phoneBrowser.ts), with the site's tag.
+    var SUBJECT = 'Open Sondor on your computer';
+    var REMINDER_TITLE = 'Open Sondor on your computer';
+    var REMINDER_MINUTES = 15;
+    var opener = 'site-bar';
+    function link(method) { return base + opener + '-' + method; }
+    function line(method) { return 'Open this on your computer: ' + link(method); }
+
+    // Share goes first and carries the primary look where the phone has a share
+    // sheet; otherwise Share is hidden and Copy link carries it.
+    var shareBtn = dialog.querySelector('[data-panel="share"]');
+    var copyBtn = dialog.querySelector('[data-panel="copy"]');
+    if (typeof navigator.share === 'function') {
+      shareBtn.hidden = false;
+      copyBtn.classList.remove('btn-primary');
+      copyBtn.classList.add('btn-secondary');
+    }
+
+    function openPanel(tag) {
+      opener = tag;
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+    }
+    function closePanel() {
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+    }
+
+    document.addEventListener('click', function (event) {
+      if (!root.classList.contains('is-phone')) return;
+      var target = event.target;
+      var button = target && target.closest ? target.closest('[data-trial]') : null;
+      if (!button) return;
+      event.preventDefault();
+      var menu = button.closest('details');
+      if (menu) menu.open = false;
+      openPanel(button.getAttribute('data-trial'));
+    });
+
+    dialog.querySelector('[data-panel-close]').addEventListener('click', closePanel);
+    // A tap on the dimmed area outside the panel closes it, as Escape does.
+    dialog.addEventListener('click', function (event) { if (event.target === dialog) closePanel(); });
+
+    shareBtn.addEventListener('click', function () {
+      try {
+        var p = navigator.share({ url: link('share') });
+        if (p && p.catch) p.catch(function () {}); // closing the share sheet is not an error
+      } catch (e) {}
+    });
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+      }
+      legacyCopy(text);
+      return Promise.resolve();
+    }
+    function legacyCopy(text) {
+      try {
+        var field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        document.execCommand('copy');
+        document.body.removeChild(field);
+      } catch (e) {}
+    }
+    copyBtn.addEventListener('click', function () { copyText(link('copy')); });
+
+    dialog.querySelector('[data-panel="email"]').addEventListener('click', function () {
+      window.location.href = 'mailto:?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(line('email'));
+    });
+
+    // Remind me, as the app's: one hour from now on the minute, 15 minutes long.
+    // Android opens Google Calendar's new-event page (nothing saves until Save);
+    // every other phone gets a calendar file.
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function localStamp(d) { return '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()); }
+    function utcStamp(d) { return '' + d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z'; }
+    dialog.querySelector('[data-panel="remind"]').addEventListener('click', function () {
+      var now = new Date();
+      var start = new Date(now.getTime() + 60 * 60 * 1000);
+      start.setSeconds(0, 0);
+      var end = new Date(start.getTime() + REMINDER_MINUTES * 60 * 1000);
+      if (/Android/.test(navigator.userAgent || '')) {
+        window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(REMINDER_TITLE) + '&details=' + encodeURIComponent(line('remind')) + '&dates=' + utcStamp(start) + '/' + utcStamp(end), '_blank', 'noopener,noreferrer');
+        return;
+      }
+      var ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Sondor//Open Sondor on your computer//EN',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:sondor-site-remind-' + start.getTime() + '@sondor.ai',
+        'DTSTAMP:' + utcStamp(now),
+        'DTSTART:' + localStamp(start),
+        'DTEND:' + localStamp(end),
+        'SUMMARY:' + REMINDER_TITLE,
+        'DESCRIPTION:' + line('remind'),
+        'URL:' + link('remind'),
+        'END:VEVENT',
+        'END:VCALENDAR',
+        '',
+      ].join('\r\n');
+      var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'open-sondor-on-your-computer.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+    });
+  })();
+</script>
+
+<style>
+  .phone-panel {
+    width: min(28rem, calc(100% - 2 * var(--gutter)));
+    padding: 0;
+    border: 1px solid var(--rule-teal);
+    border-radius: var(--radius-lg);
+    background: var(--petrol-2);
+    color: var(--text);
+  }
+  .phone-panel::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .panel-body { position: relative; display: grid; gap: var(--s-4); padding: var(--s-8) var(--s-6) var(--s-6); }
+  .panel-body h2 { font-size: var(--text-h3); padding-inline-end: var(--s-8); }
+  .panel-actions { display: grid; gap: var(--s-3); margin-block-start: var(--s-2); }
+  .panel-actions .btn { width: 100%; }
+  .panel-actions .btn[hidden] { display: none; }
+  /* The close control: the header menu button's 44px target and hover. */
+  .panel-close {
+    position: absolute; top: var(--s-2); right: var(--s-2);
+    display: grid; place-items: center; width: 44px; height: 44px;
+    background: transparent; border: 0; border-radius: var(--radius);
+    font-size: 1.5rem; line-height: 1; color: var(--text); cursor: pointer;
+  }
+  .panel-close:hover { background: color-mix(in srgb, var(--steel) 18%, transparent); }
+
+  /* Phones only: the bar fixed to the bottom of the screen. */
+  .phone-bar { display: none; }
+  :global(html.is-phone) .phone-bar {
+    display: block;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--petrol) 92%, transparent);
+    border-top: 1px solid var(--rule);
+  }
+  :global(html.is-phone) .phone-bar .btn { width: 100%; }
+  /* Room at the end of the page so the bar never covers the footer. */
+  :global(html.is-phone body) { padding-block-end: 5rem; }
+</style>
