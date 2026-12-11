@@ -29,8 +29,6 @@ export const tiers = {
  */
 export const annual = {
   monthsCharged: 10,
-  /** Always this phrasing. Never "17%", never any other percentage. */
-  label: '2 months free',
 } as const;
 
 export const annualPrice = (monthlyPrice: number): number => monthlyPrice * annual.monthsCharged;

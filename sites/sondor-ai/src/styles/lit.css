@@ -1,0 +1,140 @@
+/*
+  sondor.ai's look, "Lit instrument" (prompt 218, website build 2): layered dark
+  surfaces, raised cards lit from above, soft light behind the product pictures,
+  a static grain, and two shaped section breaks (Home's diagonal into "What the
+  mark proves", and the arch over the closing band).
+
+  sondor.ai ONLY. This file is imported by sites/sondor-ai/src/layouts/Layout.astro
+  and by nothing on beta, so beta.sondor.ai renders exactly as before. The locked
+  palette in packages/design/src/styles/tokens.css is unchanged; the surface shades
+  below are the approved mockup's (Dec 10, 2026), named here once.
+
+  Every rule is static: nothing here animates.
+*/
+:root {
+  /* Surfaces */
+  --lit-card: linear-gradient(180deg, #0b2530 0%, #07141b 100%);
+  --lit-frame: linear-gradient(180deg, #0d2731 0%, #081720 100%);
+  --lit-band: linear-gradient(180deg, #08161e 0%, #060f16 100%);
+  --lit-arch: #081820;
+  /* The hero light: a soft Petrol pool high on the left, over Petrol Depth. */
+  --lit-hero:
+    radial-gradient(70% 60% at 28% 0%, color-mix(in srgb, var(--petrol-3) 85%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--petrol-2) 0%, var(--petrol) 100%);
+
+  /* Edges. The border is the repo's teal border token, --rule-teal (the mockup's
+     #1B4E5A is not in this repo; prompt 218 step c says use the repo's value). */
+  --lit-edge: var(--rule-teal);
+  --lit-edge-top: color-mix(in srgb, var(--fog) 22%, transparent);
+  --lit-highlight: color-mix(in srgb, var(--fog) 7%, transparent);
+  --lit-line: color-mix(in srgb, var(--fog) 22%, transparent);
+
+  /* Depth */
+  --lit-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.8);
+  --lit-shadow-frame: 0 40px 90px -28px rgb(0 0 0 / 0.9);
+  --lit-shadow-hero: 0 50px 110px -30px rgb(0 0 0 / 0.9);
+  --lit-glow: color-mix(in srgb, var(--steel) 34%, transparent);
+
+  /* Grain: one 180px tile drawn once from a data-URI SVG (gray fractal noise at 3%),
+     then repeated as an ordinary background image. It is never a live filter on the
+     page, so it costs nothing on repaint. It sits in surface BACKGROUNDS only, so it
+     is always behind text and never over a button's fill, and it takes no pointer
+     events. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.03'/%3E%3C/svg%3E");
+}
+
+/* The ground stays Petrol Depth, with the grain over it. */
+html { background: var(--grain), var(--petrol); }
+
+/* Secondary text on the ground (header and footer links, eyebrows, the billing
+   switch's unchosen option). Muted Steel on Petrol Depth is 4.58:1, and the grain's
+   lightest points took it to 4.35:1, under AA. Steel lifted with 12% Fog Bone keeps
+   it AA at every point of the grain. Raised surfaces, bands and heroes keep their
+   own Fog Bone at 74%. */
+:root { --text-muted: color-mix(in srgb, var(--steel) 88%, var(--fog)); }
+
+/* Body text at 18px on sondor.ai (report 174: light text on dark reads slightly
+   worse, and size compensates). Headings and buttons keep their sizes. */
+body { font-size: 1.125rem; }
+
+/* The glow behind the picture frames reaches past their columns; clip it at the
+   page edge so phones never scroll sideways. */
+main { overflow-x: clip; }
+@supports not (overflow: clip) { main { overflow-x: hidden; } }
+
+/* Header: no live blur (prompt 218, C). Without the blur, a see-through fill lets
+   the text scrolling under it show (at 96% it still read), so the header is solid
+   Petrol Depth, with the grain. */
+:root .site-header[class] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--grain), var(--petrol);
+}
+/* The phone menu is a raised card like the others. */
+:root .site-header .menu nav[aria-label] {
+  background: var(--grain), var(--lit-card);
+  border: 1px solid var(--lit-edge);
+  border-top-color: var(--lit-edge-top);
+  box-shadow: inset 0 1px 0 var(--lit-highlight), 0 20px 40px rgb(0 0 0 / 0.45);
+}
+
+/* SECTION BREAKS. The default is one fine teal rule. A hero already ends on that
+   rule, so the section after it does not draw a second one. The two shaped breaks
+   live with their sections: index.astro (the diagonal) and ClosingBand.astro (the arch). */
+.section--rule { border-top: 1px solid var(--lit-edge); }
+.hero-field + .section--rule { border-top: 0; }
+
+/* Hero light on every page head (Home's hero, and the head of Pricing, About,
+   Questions, Download, Privacy, Terms and 404). Layout, the amber line under Home's
+   headline and the mark watermark are untouched. */
+.hero-field { background: var(--grain), var(--lit-hero); }
+
+/* Bands keep their teal tint, with the grain. */
+.band { background: var(--grain), var(--bg-band); }
+
+/* RAISED CARDS: lit from above. A brighter top edge, a 1px highlight just inside
+   it, and a long soft shadow. .raised is every existing raised container (the
+   collapsed questions, Pricing's rows and plan cards, About's quote); .card is
+   Home's three pillars. */
+.card {
+  --text-muted: color-mix(in srgb, var(--fog) 74%, transparent);
+  --rule: color-mix(in srgb, var(--fog) 14%, transparent);
+  --rule-strong: color-mix(in srgb, var(--fog) 40%, transparent);
+  padding: 2rem 1.75rem;
+}
+.raised, .card {
+  background: var(--grain), var(--lit-card);
+  border: 1px solid var(--lit-edge);
+  border-top-color: var(--lit-edge-top);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 1px 0 var(--lit-highlight), var(--lit-shadow);
+}
+/* Pricing's plan cards keep their hover: a 2px lift and brighter edges, the top
+   edge still the brightest. */
+.raised--lift:hover {
+  border-color: color-mix(in srgb, var(--steel) 70%, var(--fog) 30%);
+  border-top-color: color-mix(in srgb, var(--fog) 60%, transparent);
+}
+
+/* AMBER. The short line under every section heading: 64px by 2px, 20px below the
+   heading and 28px above the next text. Not under the closing band's tagline, and
+   not under the plan names inside Pricing's cards (card titles, not section
+   headings). The trial button stays the only amber fill. */
+main h2::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin-block-start: 20px;
+  background: var(--amber);
+}
+main .closing h2::after,
+main .plan h2::after { content: none; }
+main .prose h2 + * { margin-block-start: 28px; }
+
+/* Reduced motion: nothing moves, not even the plan cards' hover lift or a
+   button's press nudge. */
+@media (prefers-reduced-motion: reduce) {
+  :root .raised--lift:hover,
+  :root .btn:active { transform: none; }
+}

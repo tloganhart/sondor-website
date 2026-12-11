@@ -4,6 +4,8 @@ import Header from '@sondor/design/components/Header.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import PhonePanel from '../components/PhonePanel.astro';
 import { trial, trialHref, urls } from '@sondor/design/config';
+// sondor.ai's look (prompt 218). Imported here, after Head's base.css, and never on beta.
+import '../styles/lit.css';
 
 interface Props {
   title: string;

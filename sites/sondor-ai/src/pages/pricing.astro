@@ -177,7 +177,8 @@ const description = 'Basic is $39 a month and Premium $59, or pay yearly for two
 
   .plans { max-width: 62rem; align-items: stretch; }
   .plan { display: grid; gap: var(--s-5); align-content: start; }
-  .plan--premium { border-color: color-mix(in srgb, var(--steel) 60%, var(--fog) 20%); }
+  /* Premium's brighter edge, still lit brightest along the top (prompt 218). */
+  .plan--premium { border-color: color-mix(in srgb, var(--steel) 60%, var(--fog) 20%); border-top-color: color-mix(in srgb, var(--fog) 50%, transparent); }
   .plan h2 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-h4); letter-spacing: 0; }
   .price { font-family: var(--font-display); font-size: var(--text-h3); line-height: 1.2; }
   .plan-summary { font-size: var(--text-lg); line-height: 1.5; }

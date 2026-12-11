@@ -1,0 +1,55 @@
+---
+/**
+ * A lit frame for a product picture (prompt 218): the raised-card look with a deeper
+ * shadow and a soft glow behind it. Today it holds a <Placeholder>; when the real
+ * capture exists, put the <img> or <video> in its place at the same aspect ratio and
+ * the frame needs no further design work. `hero` is Home's hero picture: a deeper
+ * shadow and a wider glow (about 90px past the frame, 60px for the others).
+ */
+interface Props { hero?: boolean }
+const { hero = false } = Astro.props;
+---
+<div class={`frame-wrap ${hero ? 'frame-wrap--hero' : ''}`}>
+  <div class="frame">
+    <slot />
+  </div>
+</div>
+
+<style>
+  /* isolation keeps the glow (z-index -1) inside this box, above the section's
+     background and behind the frame. */
+  .frame-wrap { position: relative; isolation: isolate; }
+  .frame-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -60px;
+    z-index: -1;
+    pointer-events: none;
+    /* The mockup's glow, held at full color to 55% of the way out before it fades:
+       with a plain fade from the center, almost all of it sat hidden behind the frame
+       and the edge of the frame showed only about 5% of it. */
+    background: radial-gradient(closest-side, var(--lit-glow) 55%, transparent);
+  }
+  .frame-wrap--hero::before { inset: -90px; }
+
+  .frame {
+    /* A lit surface, so secondary text inside it (a placeholder's label) uses the
+       raised surfaces' Fog Bone at 74%: Muted Steel does not pass AA on teal. */
+    --text-muted: color-mix(in srgb, var(--fog) 74%, transparent);
+    position: relative;
+    padding: 10px;
+    border: 1px solid var(--lit-edge);
+    border-top-color: var(--lit-edge-top);
+    border-radius: var(--radius-lg);
+    background: var(--grain), var(--lit-frame);
+    box-shadow: inset 0 1px 0 var(--lit-highlight), var(--lit-shadow-frame);
+  }
+  .frame-wrap--hero .frame { box-shadow: inset 0 1px 0 var(--lit-highlight), var(--lit-shadow-hero); }
+  @media (max-width: 40em) { .frame { padding: 6px; } }
+
+  /* What sits inside the frame: the picture's own corners, and, while it is still a
+     placeholder, a solid hairline in place of the dashed one (the label and the
+     stripes still mark it). */
+  .frame > :global(*) { border-radius: 4px; }
+  .frame > :global(.placeholder) { border: 1px solid color-mix(in srgb, var(--fog) 12%, transparent); }
+</style>

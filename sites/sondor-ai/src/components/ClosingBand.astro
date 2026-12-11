@@ -3,6 +3,10 @@
  * The closing band, the same on every page (prompt 217, Home section 12): the
  * tagline, the trial button and the two lines under it. `tag` is this page's
  * band button's ?from= tag, such as site-home-band.
+ *
+ * Its top edge is a full-width shallow arch (prompt 218, one of the site's two
+ * shaped breaks): 95px high at the center at 1280px wide, scaling with the page
+ * width, with a fine line along the curve. The band keeps its existing glow.
  */
 import Cta from './Cta.astro';
 import { tagline } from '@sondor/design/config';
@@ -10,13 +14,66 @@ interface Props { tag: string }
 const { tag } = Astro.props;
 ---
 <section class="section closing hero-field">
+  <svg class="arch-line" viewBox="0 0 1280 95" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 95Q640 -94 1280 95" /></svg>
   <div class="container">
     <h2>{tagline}</h2>
     <Cta {tag} large center />
   </div>
 </section>
 <style>
-  .closing { text-align: center; padding-block: var(--s-32) var(--s-24); border-top: 1px solid var(--rule-teal); border-bottom: 0; }
+  .closing {
+    /* The arch's height at the center: 95px at 1280px wide, in proportion at any width. */
+    --arch: 7.4219vw;
+    isolation: isolate;
+    text-align: center;
+    padding-block: var(--s-32) var(--s-24);
+    background: none;
+    border-top: 0;
+    border-bottom: 0;
+  }
+  /* The band itself: #081820 with the band's existing glow and the grain, clipped to
+     the arch. The curve is the parabola y = arch * (2x - 1)^2, drawn as 41 points
+     (every 2.5% of the width), within a tenth of a pixel of the true curve at any
+     common width. Static, and behind the text. */
+  .closing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--grain), var(--glow), var(--lit-arch);
+    clip-path: polygon(
+      0% var(--arch),
+      2.5% calc(var(--arch) * 0.9025), 5% calc(var(--arch) * 0.81), 7.5% calc(var(--arch) * 0.7225),
+      10% calc(var(--arch) * 0.64), 12.5% calc(var(--arch) * 0.5625), 15% calc(var(--arch) * 0.49),
+      17.5% calc(var(--arch) * 0.4225), 20% calc(var(--arch) * 0.36), 22.5% calc(var(--arch) * 0.3025),
+      25% calc(var(--arch) * 0.25), 27.5% calc(var(--arch) * 0.2025), 30% calc(var(--arch) * 0.16),
+      32.5% calc(var(--arch) * 0.1225), 35% calc(var(--arch) * 0.09), 37.5% calc(var(--arch) * 0.0625),
+      40% calc(var(--arch) * 0.04), 42.5% calc(var(--arch) * 0.0225), 45% calc(var(--arch) * 0.01),
+      47.5% calc(var(--arch) * 0.0025), 50% 0,
+      52.5% calc(var(--arch) * 0.0025), 55% calc(var(--arch) * 0.01), 57.5% calc(var(--arch) * 0.0225),
+      60% calc(var(--arch) * 0.04), 62.5% calc(var(--arch) * 0.0625), 65% calc(var(--arch) * 0.09),
+      67.5% calc(var(--arch) * 0.1225), 70% calc(var(--arch) * 0.16), 72.5% calc(var(--arch) * 0.2025),
+      75% calc(var(--arch) * 0.25), 77.5% calc(var(--arch) * 0.3025), 80% calc(var(--arch) * 0.36),
+      82.5% calc(var(--arch) * 0.4225), 85% calc(var(--arch) * 0.49), 87.5% calc(var(--arch) * 0.5625),
+      90% calc(var(--arch) * 0.64), 92.5% calc(var(--arch) * 0.7225), 95% calc(var(--arch) * 0.81),
+      97.5% calc(var(--arch) * 0.9025),
+      100% var(--arch),
+      100% 100%, 0% 100%
+    );
+  }
+  /* The fine line along the curve. */
+  .arch-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    max-width: none;
+    height: var(--arch);
+    overflow: visible;
+    pointer-events: none;
+  }
+  .arch-line path { fill: none; stroke: var(--lit-line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
   .closing h2 { margin-inline: auto; margin-block-end: var(--s-10); max-width: 22ch; }
   .closing :global(.cta) { margin-inline: auto; }
 </style>

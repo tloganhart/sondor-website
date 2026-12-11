@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Cta from '../components/Cta.astro';
 import ClosingBand from '../components/ClosingBand.astro';
+import Frame from '../components/Frame.astro';
 import Placeholder from '@sondor/design/components/Placeholder.astro';
 import Mark from '@sondor/design/components/Mark.astro';
 import { tiers } from '@sondor/design/config';
@@ -26,7 +27,9 @@ const description = 'Sondor interviews you and builds the piece from your answer
         <Cta tag="site-hero" large />
       </div>
       <div class="hero-media">
-        <Placeholder label="A finished piece beside its verification page" size="1600 × 1000 px, 16:10" ratio="16 / 10" />
+        <Frame hero>
+          <Placeholder label="A finished piece beside its verification page" size="1600 × 1000 px, 16:10" ratio="16 / 10" />
+        </Frame>
       </div>
     </div>
   </section>
@@ -34,23 +37,26 @@ const description = 'Sondor interviews you and builds the piece from your answer
   <!-- 3. Three pillars. -->
   <section class="section section--rule">
     <div class="container grid grid-3 pillars">
-      <div class="pillar">
+      <div class="pillar card">
         <h3>Your words, guaranteed</h3>
         <p>Sondor writes none of the prose in your piece. The mark lets anyone verify it.</p>
       </div>
-      <div class="pillar">
+      <div class="pillar card">
         <h3>Being asked brings out better thinking</h3>
         <p>A good question gets more out of you than a blank page does. Sondor's interview tailors every question to you as you answer.</p>
       </div>
-      <div class="pillar">
+      <div class="pillar card">
         <h3>Your work stays yours</h3>
         <p>Your pieces, transcripts and voice model are stored in your own Notion workspace. Open them anytime, even if you stop using Sondor.</p>
       </div>
     </div>
   </section>
 
-  <!-- 4. What the mark proves. -->
-  <section class="section section--rule">
+  <!-- 4. What the mark proves. One of the site's two shaped breaks (prompt 218): the
+       section sits on a raised band whose top edge rises left to right, with a fine
+       line along it. The line is drawn here; the band is .mark-band::before. -->
+  <section class="section mark-band">
+    <svg class="mark-edge" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x1="0" y1="64" x2="100" y2="0" /></svg>
     <div class="container grid grid-split">
       <div class="prose">
         <h2>What the mark proves</h2>
@@ -58,7 +64,9 @@ const description = 'Sondor interviews you and builds the piece from your answer
         <p>We're upfront about the limit. Sondor vouches for its own part, but it can't see where your words came from before you said or typed them. That part rests on your promise, and the page says so plainly.</p>
         <p>Every fact Sondor states on that page is one it knows for certain, and you sign for the rest.</p>
       </div>
-      <Placeholder label="A verification page" size="1600 × 1000 px, 16:10" ratio="16 / 10" />
+      <Frame>
+        <Placeholder label="A verification page" size="1600 × 1000 px, 16:10" ratio="16 / 10" />
+      </Frame>
     </div>
   </section>
 
@@ -70,7 +78,9 @@ const description = 'Sondor interviews you and builds the piece from your answer
         <p>Sondor stores your pieces, transcripts, saved ideas and voice model in your own Notion workspace, under your own Notion account. You can open all of it in Notion anytime.</p>
         <p>If your trial ends and you don't subscribe, or you stop using Sondor later, everything you made stays right there.</p>
       </div>
-      <Placeholder label="Sondor's pages in Notion" size="1600 × 1000 px, 16:10" ratio="16 / 10" />
+      <Frame>
+        <Placeholder label="Sondor's pages in Notion" size="1600 × 1000 px, 16:10" ratio="16 / 10" />
+      </Frame>
     </div>
   </section>
 
@@ -192,8 +202,41 @@ const description = 'Sondor interviews you and builds the piece from your answer
     .hero .lede { margin-block-end: var(--s-8); }
   }
 
-  .pillars { gap: var(--s-8); }
+  /* The three pillars are raised cards (prompt 218; the look is .card in lit.css),
+     24px apart. */
+  .pillars { gap: 1.5rem; }
   .pillar { display: grid; gap: var(--s-3); align-content: start; }
+
+  /* SECTION 4's raised band. Its top edge rises left to right: --rise at the left,
+     nothing at the right, 64px at 1280px wide and wider, scaling down on narrower
+     screens. The text clears it with 176px of top padding at 1280px, scaling down
+     to 112px. The band is static: a clip-path on a pseudo-element, behind the text. */
+  .mark-band {
+    --rise: clamp(24px, 5vw, 64px);
+    position: relative;
+    isolation: isolate;
+    padding-block-start: clamp(7rem, 13.75vw, 11rem);
+  }
+  .mark-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--grain), var(--lit-band);
+    clip-path: polygon(0 var(--rise), 100% 0, 100% 100%, 0 100%);
+  }
+  .mark-edge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    max-width: none;
+    height: var(--rise);
+    overflow: visible;
+    pointer-events: none;
+  }
+  .mark-edge line { stroke: var(--lit-line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
   .pillar h3 { font-size: var(--text-h4); font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
 
   .grid-split { align-items: center; }

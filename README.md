@@ -4,7 +4,7 @@ Two static Astro sites and one shared design system.
 
 | Path | What | Deploys to |
 | --- | --- | --- |
-| `sites/sondor-ai` | Marketing and sales front door. Home, How it works, Pricing (with trial terms), About, Privacy, Terms, 404. | `sondor.ai` (custom domain bound; its marketing pages redirect to `beta.sondor.ai` until launch through `sites/sondor-ai/public/_redirects`, which is deleted at launch; `/verify/<id>` is not redirected) |
+| `sites/sondor-ai` | Marketing and sales front door. Home, Pricing (with trial terms), About, Questions, Download, Privacy, Terms, 404. How it works is hidden: its source is `src/pages/_how-it-works.astro`, which Astro does not build, and nothing links to it. | `sondor.ai` (custom domain bound; until launch, `sites/sondor-ai/functions/_middleware.js` sends its marketing pages on `sondor.ai` and `www.sondor.ai` only to `beta.sondor.ai` with a 302, and is deleted at launch; every other host, such as `sondor-website.pages.dev`, serves the site normally; `/verify/<id>` and `/download/windows` are never redirected; `public/_redirects` is gone) |
 | `sites/beta` | Single-page closed beta landing page with the application form built in. | `beta.sondor.ai` (replaces the live page after review) |
 | `packages/design` | Tokens, fonts, brand assets, shared Astro components, and `config.ts` (prices, tier names, trial facts, cap). | consumed by both |
 
@@ -40,7 +40,7 @@ Two Pages projects, both connected to this repo. Same build for each, different 
 | Build command | `cd ../.. && npm ci && npm run build:main` | `cd ../.. && npm ci && npm run build:beta` |
 | Build output directory | `dist` | `dist` |
 | Node version | `NODE_VERSION=22` (environment variable) | same |
-| Custom domain | sondor.ai (bound; marketing pages redirect to beta until launch via `public/_redirects`, deleted at launch) | none until review is done |
+| Custom domain | sondor.ai (bound; marketing pages on `sondor.ai` and `www.sondor.ai` redirect to beta until launch via `functions/_middleware.js`, deleted at launch) | none until review is done |
 
 The `cd ../..` is needed because the workspace root holds the lockfile. Binding a custom domain is a dashboard step, not a repo change.
 
@@ -103,7 +103,7 @@ Marked, dashed-border regions where real media drops in later. Each states its e
 | Page | What | Size |
 | --- | --- | --- |
 | sondor.ai home | Screen-share clip of a full session | 1600 × 900, 16:9 |
-| sondor.ai how-it-works | Topical map screenshot | 1600 × 1000, 16:10 |
-| sondor.ai how-it-works | Finished piece + provenance page screenshot | 1600 × 1000, 16:10 |
+| sondor.ai how-it-works (hidden, not built) | Topical map screenshot | 1600 × 1000, 16:10 |
+| sondor.ai how-it-works (hidden, not built) | Finished piece + provenance page screenshot | 1600 × 1000, 16:10 |
 | sondor.ai about | Founder photograph | 1200 × 1500, 4:5 |
 | beta.sondor.ai | Founder photograph | 800 × 1000, 4:5 |
